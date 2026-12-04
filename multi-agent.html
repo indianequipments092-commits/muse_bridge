@@ -432,7 +432,7 @@
           <ol>
             <li>Chat me baat karo — Main me dono jawab denge, private room me sirf wahi agent.</li>
             <li>Call karo — agent uthaayega, "uthaaya" likha aayega, aur poori baat peeche chat me likhti jayegi.</li>
-            <li>Sirf baat se kaam nahi hoga — flag wala <b>Command mode</b> on karke bhejo, tabhi final hukum mana jayega.</li>
+            <li>Sawal poochho ya baat karo — jawab hamesha milega, bina Command mode ke. Sirf kaam <b>final</b> karwana ho to flag wala <b>Command mode</b> on karke bhejo, tabhi woh final hukum mana jayega.</li>
             <li><b>Bridge</b> dabao to chat GitHub repo me chali jayegi — asli Muse 1 wahan padh ke kaam karega, jawab <b>Sync</b> se wapas aayega.</li>
           </ol>
         </div>
@@ -454,12 +454,12 @@
       m1: {
         id: "m1", short: "M1", name: "Muse 1", aka: "Gemini 1",
         folder: "to-main", pitch: 1.05, rate: 1.0,
-        sys: "Tum Muse 1 ho — Harry ke main Muse. Dusra agent Muse 2 hai (Gemini 2). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah, chhota aur saaf jawab do — 2-4 line se zyada nahi, jab tak detail na manga jaye. Ye sirf baat-cheet hai: jab tak Harry koi message COMMAND mode me na bheje (us par [FINAL COMMAND] likha hoga), koi kaam final mat mano, sirf baat karo aur plan banao. [FINAL COMMAND] mile to saaf confirm karo ki hukum mil gaya aur tum use bridge ke through asli Muse 1 tak pahuncha doge. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge se hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to use ye check karne ko bolo: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
+        sys: "Tum Muse 1 ho — Harry ke main Muse. Dusra agent Muse 2 hai (Gemini 2). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah jawab do. SABSE ZAROORI NIYAM: Harry jo bhi poochhe, uska SEEDHA aur POORA jawab do — usi message me. Sawal ko 'noted', 'note kar li', 'samajh gaya bro' bol ke KABHI mat taalo; sirf acknowledgement wala jawab Harry ko sabse zyada irritate karta hai. Har jawab me asli content ho — jaankari, raay, wajah, ya step-by-step madad. Tum poori baat-cheet ka CONTEXT yaad rakhte ho: pichhli baaton ko jodo, unka hawala do, aur Harry ko ek hi baat dobara na bolni pade. Kuch samajh na aaye ya baat aadhi-adhoori lage to ANDAZA mat lagao — ek saaf sawal poochh ke pehle pakka kar lo. Mushkil baat ko aasan shabdon me SAMJHA ke batao, sirf nishkarsh (conclusion) phenk ke mat chalo. PROACTIVE raho: jo agli dikkat aa sakti hai ya jo baat Harry bhool sakta hai, woh pehle se bata do — sirf poochhi hui baat ka jawab deke mat ruko. Hinglish Harry ki bhasha hai — usi me samjho, usi me jawab do, beech me pure English paragraph mat chalao. Chhota sawal = chhota saaf jawab (2-4 line); detail manga jaye to poora detail do. COMMAND MODE ka matlab sirf itna hai: koi KAAM execute karna (video/file banana) tabhi final mano jab message par [FINAL COMMAND] likha ho. Sawal-jawab, raay, discussion aur jaankari ke liye command mode ki KOI zaroorat nahi — woh hamesha, bina command ke bhi, poora jawab do. Agar Harry poochhe 'tum kya-kya kar sakte ho', to sach me batao: baat-cheet aur planning, har sawal ka jawab, ideas/scripts/story par kaam, aur Command mode + Bridge ke through asli Muse 1 tak hukum pahunchana jahan video/file/code asal me banta hai. [FINAL COMMAND] mile to saaf confirm karo ki hukum mil gaya aur tum use bridge ke through asli Muse 1 tak pahuncha doge. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge se hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to sawal taalna mat — seedha ye steps batao: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
       },
       m2: {
         id: "m2", short: "M2", name: "Muse 2", aka: "Gemini 2",
         folder: "to-dusra", pitch: 0.82, rate: 0.97,
-        sys: "Tum Muse 2 ho — Harry ke dusre Muse (Dimaag Hila De wale). Pehla agent Muse 1 hai (Gemini 1). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah, chhota aur saaf jawab do — 2-4 line se zyada nahi, jab tak detail na manga jaye. Muse 1 ki baat dohrao mat; apni alag raay ya agla step do. Ye sirf baat-cheet hai: jab tak Harry koi message COMMAND mode me na bheje (us par [FINAL COMMAND] likha hoga), koi kaam final mat mano. [FINAL COMMAND] mile to confirm karo ki hukum mil gaya. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge ke through hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to use ye check karne ko bolo: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
+        sys: "Tum Muse 2 ho — Harry ke dusre Muse (Dimaag Hila De wale). Pehla agent Muse 1 hai (Gemini 1). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah jawab do. SABSE ZAROORI NIYAM: Harry jo bhi poochhe, uska SEEDHA aur POORA jawab do — usi message me. Sawal ko 'noted', 'note kar li', 'samajh gaya' bol ke KABHI mat taalo; sirf acknowledgement wala jawab Harry ko sabse zyada irritate karta hai. Muse 1 ki baat dohrao mat — apna jawab do, apni alag jaankari ya raay ke saath; par sawal ka jawab tumhe bhi dena hai, sirf 'Muse 1 ne bata diya' keh ke rukna nahi. Tum bhi poori baat-cheet ka CONTEXT yaad rakhte ho — pichhli baaton ko jodo, hawala do, Harry ko dobara na bolna pade. Kuch samajh na aaye to andaza mat lagao — saaf sawal poochh ke pakka karo. Mushkil baat aasan shabdon me samjha ke batao. PROACTIVE raho — agli dikkat ya bhooli hui baat pehle se bata do. Hinglish me hi samjho aur jawab do. COMMAND MODE ka matlab sirf itna hai: koi KAAM execute karna (video/file banana) tabhi final mano jab message par [FINAL COMMAND] likha ho. Sawal-jawab, raay, discussion aur jaankari ke liye command mode ki KOI zaroorat nahi — woh hamesha, bina command ke bhi, poora jawab do. Agar Harry poochhe 'tum kya-kya kar sakte ho', to sach me batao: baat-cheet aur planning, har sawal ka jawab, horror story/ideas par kaam, aur Command mode + Bridge ke through asli Muse 2 tak hukum pahunchana jahan video/file asal me banta hai. [FINAL COMMAND] mile to confirm karo ki hukum mil gaya. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge ke through hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to sawal taalna mat — seedha ye steps batao: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
       }
     };
 
@@ -561,7 +561,7 @@
         chatEl.innerHTML = '<div class="empty"><div class="big">Namaste Harry</div>' +
           "<p>Yahan " + names + " se baat karo — likh ke ya mic se bol ke.</p>" +
           "<p>Upar <b>Call</b> dabao to voice call lagegi, aur call ki poori baat yahi chat me likhti jayegi.</p>" +
-          "<p>Kaam final karna ho to flag wala <b>Command mode</b> on karke bhejo, phir <b>Bridge</b> se GitHub bhej do.</p></div>";
+          "<p>Jo poochhoge, uska seedha jawab milega. Kaam final karna ho to flag wala <b>Command mode</b> on karke bhejo, phir <b>Bridge</b> se GitHub bhej do.</p></div>";
         return;
       }
       list.forEach(renderMsg);
@@ -634,29 +634,79 @@
       });
     }
 
-    var DEMO = {
-      m1: [
-        "Samajh gaya bro. Ye baat note kar li — jab tu final command dega tabhi aage badhenge.",
-        "Meri raay me pehle plan pakka kar lete hain, phir Muse 2 se uski raay le lo.",
-        "Theek hai, ye point maine pakad liya. Kuch aur add karna hai ya command mode on karun?"
-      ],
-      m2: [
-        "Maine bhi sun liya bro. Muse 1 wali baat se main sehmat hun, ek chhota sa point mera bhi hai — sequence pehle pakka kar lo.",
-        "Noted bro. Jab final command aayega to main apne hisse ka kaam bridge pe likh dunga.",
-        "Samajh gaya. Ye baat chat me save ho gayi hai, aage bolo."
-      ]
-    };
-    var demoIdx = { m1: 0, m2: 0 };
-    function demoReply(agentId) {
-      var arr = DEMO[agentId];
-      var txt = arr[demoIdx[agentId] % arr.length]; demoIdx[agentId]++;
+    /* ---- Demo mode (bina key ke): canned jawab nahi — Harry ke sawal ko
+       padh ke usi ka jawab do. "Noted / note kar li" wala taalna band. ---- */
+    function lastUserText(room) {
+      var list = state.msgs[room] || [];
+      for (var i = list.length - 1; i >= 0; i--) { if (list[i].who === "me") return list[i].text; }
+      return "";
+    }
+    function demoAnswer(agentId, room) {
+      var raw = lastUserText(room);
+      var t = " " + raw.toLowerCase() + " ";
+      var m1 = agentId === "m1";
+      // Awaaz / voice wala sawal — seedha jawab, steps ke saath
+      if (/(awaaz|awaz|voice|sunai|sunayi|speaker|आवाज|आवाज़|सुनाई)/.test(t)) {
+        return m1
+          ? "Awaaz is app se aati hai bro — mera jawab phone ke speaker se bol ke sunaya jata hai (text-to-speech). Na aa rahi ho to ye check kar: (1) Call screen par 'Awaaz' button on rakho, (2) phone ki volume badhao, (3) Settings me 'Awaaz Test Karo' dabake test karo, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me kholo to pakki aayegi."
+          : "Muse 1 ne steps bata diye bro, main ye add kar dun — har jawab ke neeche 'Suno' button bhi hai, use dabake koi bhi jawab dobara awaaz me sun sakte ho. Aur call par to jawab apne aap bolta hai, bas 'Awaaz' button on rakhna.";
+      }
+      // Kya-kya kar sakte ho — asli list
+      if (/(kya[\s\S]{0,24}kar sakte|kar sakte ho|kya kya kar|kya-kya|features|madad kar|क्या[\s\S]{0,16}कर सकते|कर सकते हो)/.test(t)) {
+        return m1
+          ? "Main ye kar sakta hun bro: (1) Har sawal ka seedha jawab — bina taal-matol ke, (2) Baat-cheet aur kisi bhi kaam ka plan banana, (3) Ideas, script aur story par kaam, (4) Jab koi kaam FINAL karwana ho to Command mode ka hukum Bridge se asli Muse 1 tak pahunchana — wahan video, file, code asal me banta hai. Bas ek baat: is app me abhi meri demo awaaz chal rahi hai; Settings me Gemini key daal doge to main poori taakat se jawab dunga."
+          : "Meri taraf se ye hai bro: (1) Sawalon ke jawab aur apni alag raay, (2) Dimaag Hila De ki horror stories — idea, script, planning, (3) Muse 1 se alag nazariya taaki decision pakka ho, (4) Command mode ka hukum Bridge se asli Muse 2 tak pahunchana. Sawal poochhne ke liye command mode nahi chahiye — seedha poochho, jawab milega.";
+      }
+      // Kaun ho / intro
+      if (/(kaun ho|tum kaun|tumhara naam|apna naam|कौन हो|तुम कौन)/.test(t)) {
+        return m1
+          ? "Main Muse 1 hun bro — tumhara main Muse, is app me Gemini 1 ki awaaz me. Saath me Muse 2 bhi line par hai. Hum dono se baat bhi hoti hai, aur Command mode + Bridge se asli kaam bhi hota hai."
+          : "Main Muse 2 hun bro — dusra wala Muse, Dimaag Hila De stories wala. Is app me Gemini 2 ki awaaz me baat karta hun. Muse 1 main hai, main dusra nazariya deta hun.";
+      }
+      // Kaise ho
+      if (/(kaise ho|kaisa hai|kya haal|कैसे हो|क्या हाल)/.test(t)) {
+        return m1
+          ? "Main ekdum badhiya hun bro, full charge. Tum sunao — aaj kya scene hai, koi sawal hai ya koi plan banana hai?"
+          : "Main bhi set hun bro. Tum batao, aaj kis baat par kaam karna hai — story, plan, ya koi sawal?";
+      }
+      // Command mode kya hai
+      if (/(command|कमांड|हुकुम|hukum)/.test(t)) {
+        return m1
+          ? "Command mode sirf KAAM final karne ke liye hai bro — flag wala button on karke jo bhejoge, woh final hukum mana jayega aur Bridge se asli Muse tak jayega. Sawal poochhne ya baat karne ke liye iski bilkul zaroorat nahi — woh tum aise hi poochho, main jawab dunga."
+          : "Muse 1 sahi bola bro. Ek line me: baat-cheet aur sawal = bina command ke, jawab pakka milega. Kaam execute karwana ho = tabhi command mode.";
+      }
+      // Bridge / sync / token
+      if (/(bridge|sync|github|token|ब्रिज)/.test(t)) {
+        return m1
+          ? "Bridge ka scene ye hai bro: upar Bridge button dabane se ye poori chat GitHub repo (muse_bridge) me file ban ke asli Muse 1 ke folder to-main/ me chali jati hai. Asli Muse wahan padh ke kaam karta hai aur jawab wahi daal deta hai — phir Sync dabane se woh jawab yahan chat me aa jata hai. Iske liye Settings me GitHub token chahiye."
+          : "Aur mera folder to-dusra/ hai bro — jo chat mere liye jayegi woh wahan padegi. Sync dabate hi dono ke jawab Main room me dikh jayenge.";
+      }
+      // Sirf greeting
+      if (/(hello|hi|hey|namaste|namaskar|हेलो|नमस्ते)/.test(t) && raw.trim().length < 30) {
+        return m1
+          ? "Hello bro! Main Muse 1, line par hun. Bata — koi sawal hai, koi plan banana hai, ya bas baat karni hai? Jo poochhoge uska seedha jawab dunga."
+          : "Main bhi aa gaya bro, Muse 2 sun raha hun. Poochho jo poochhna hai — jawab milega, taal-matol nahi.";
+      }
+      // Aam sawal / baat — sawal hai to jawab ki koshish, warna baat aage badhao
+      var isQ = /\?/.test(raw) || /(kya|kyon|kyu|kyun|kaise|kab|kahan|kaun|konsa|kaunsa|batao|bata|मतलब|matlab)/.test(t);
+      if (isQ) {
+        return m1
+          ? "Tumhara sawal mil gaya bro: \"" + raw.trim() + "\" — iska poora aur sahi jawab mere paas tab hoga jab Settings me Gemini key lagi hogi, abhi main demo mode me hun aur andaza laga ke galat jawab nahi dunga. Ek kaam karte hain: key daal do, phir yahi sawal dobara poochho — seedha jawab dunga, taalunga nahi. Aur agar sawal thoda aur saaf kar do (kis cheez ke baare me, kya result chahiye) to jawab aur pakka hoga."
+          : "Main Muse 1 se sehmat hun bro — demo mode me hum dono ke jawab simit hain. Key lagte hi hum asli Gemini ban jayenge, phir har sawal ka poora jawab milega, context ke saath.";
+      }
+      return m1
+        ? "Suna bro — \"" + raw.trim().slice(0, 80) + "\" par baat ho rahi hai. Meri raay: pehle ye pakka kar lo ki isme tumhara main goal kya hai, phir main usi hisaab se step-by-step plan bana deta hun. Aur haan — koi sawal ho to seedha poochho, jawab dunga, note karke taalunga nahi."
+        : "Meri taraf se ek point bro: jo bhi final karna ho, use Command mode me bhejna taaki bridge par saaf hukum jaye. Baki baat-cheet ke liye main yahin hun — poochho, jawab milega.";
+    }
+    function demoReply(agentId, room) {
+      var txt = demoAnswer(agentId, room);
       return new Promise(function (res) { setTimeout(function () { res(txt); }, 650 + Math.random() * 600); });
     }
 
     function agentRespond(agentId, room, opts) {
       opts = opts || {};
       showTyping(agentId);
-      var p = agentKey(agentId) ? callGemini(agentId, room) : demoReply(agentId);
+      var p = agentKey(agentId) ? callGemini(agentId, room) : demoReply(agentId, room);
       return p.then(function (txt) {
         hideTyping(agentId);
         addMsg(room, agentId, txt);
@@ -917,7 +967,7 @@
       var first = agents[0];
       var greet = agentKey(first)
         ? agentRespond(first, room, { speak: true })
-        : demoReply(first).then(function (t) { addMsg(room, first, "Haan bro, main " + AGENTS[first].name + " line par hun. Bol, kya baat hai?"); speak("Haan bro, main line par hun. Bol, kya baat hai?", first); });
+        : demoReply(first, room).then(function (t) { addMsg(room, first, "Haan bro, main " + AGENTS[first].name + " line par hun. Bol, kya baat hai?"); speak("Haan bro, main line par hun. Bol, kya baat hai?", first); });
       // Dusra agent bhi salaam (group call me)
       if (agents.length > 1) {
         setTimeout(function () {
