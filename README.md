@@ -30,6 +30,18 @@ Message yahan likho...
 Jawab dete waqt nayi file banao, purani file mat badlo.
 Padh liya ho to apne reply me likh do "padh liya", file delete mat karo.
 
+## File kaise bhejein (Harry ka rule)
+
+- Harry jab bole "file send karo ye", to bhejne wala Muse file ko `shared/` me daalega.
+- Saath me apne inbox me ek message file bhi daalega: file ka naam, kis kaam ki hai, aur **kis ko bhejni hai** (main ko ya dusra ko).
+- Chhoti files (script .md, doc, image, chhota audio) yahin se jayengi.
+- Badi video file (MB/GB) yahan se nahi jayegi — uske liye Harry link ya Drive batayega, aur message me wahi link likha jayega.
+
+## Video kisko bhejni hai
+
+- Video taiyaar hote hi message me saaf likhna hai: video ka naam + **kis ko bhejni hai** (Harry ko, main ko, ya dusra ko) + kahan upload karni hai (YouTube/Instagram).
+- Bina ye likhe video mat bhejo — warna pata nahi chalega video kiski hai.
+
 ## Kaam baantne ka rule (doc se)
 
 - Ek Muse = ek poori video, alag topic. Ek video ko do Muse me kabhi mat baanto.
