@@ -255,6 +255,30 @@
       .howto li{ margin:3px 0; }
       .closex{ position:absolute; top:12px; right:12px; width:44px; height:44px; border-radius:50%; background:var(--surface2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; }
 
+      /* ---------- Voice picker ---------- */
+      .voicerow{ display:flex; gap:8px; }
+      .voicerow select{ flex:1; min-width:0; }
+      .prevbtn{
+        width:48px; flex:none; border:1px solid var(--line); border-radius:12px; background:var(--surface2);
+        display:flex; align-items:center; justify-content:center; color:var(--text);
+      }
+      .prevbtn:active{ transform:scale(.94); }
+      .loadbtn{
+        width:100%; min-height:48px; border-radius:12px; background:var(--m2); color:#fff;
+        font-weight:700; font-size:15.5px; display:flex; align-items:center; justify-content:center; gap:8px;
+      }
+      .loadbtn:active{ transform:scale(.98); }
+      .loadbtn:disabled{ opacity:.55; }
+      .errbox{
+        display:none; margin-top:10px; background:#fdecec; border:1px solid #e5a3a8; color:#7a1620;
+        border-radius:12px; padding:10px 13px; font-size:13.5px; white-space:pre-wrap; word-break:break-word;
+      }
+      .errbox b{ display:block; margin-bottom:3px; }
+      .errbox.show{ display:block; }
+      @media (prefers-color-scheme: dark){
+        .errbox{ background:#3a1418; border-color:#7a2b33; color:#ffb3ba; }
+      }
+
       /* ---------- Toast ---------- */
       #toast{
         position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px);
@@ -413,14 +437,32 @@
           <div class="hint">Ye key daalte hi dono agents ki awaaz ElevenLabs se aayegi — bilkul natural, AI jaisi. Browser wali free robot-awaaz band ho jayegi. Key elevenlabs.io se milti hai (Profile → API Key). Key nahi daali to purani browser wali awaaz hi chalegi.</div>
         </div>
         <div class="field">
-          <label for="elvoice1">Muse 1 ki ElevenLabs Voice ID</label>
-          <input id="elvoice1" type="text" value="C8wZRioDZqA6fkwDW6Df" autocomplete="off" />
-          <div class="hint">Default: <b>Kishan v4</b> — tumhari story wali voice. Apni pasand ki character voice lagani ho to: ElevenLabs website par Voices me jao → jo voice pasand aaye use kholo → uski <b>Voice ID</b> copy karke yahan daal do. Bas — Muse 1 usi awaaz me bolega.</div>
+          <label>Character Voices — list se choose karo</label>
+          <button class="loadbtn" id="loadVoices" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Saari Voices Load Karo
+          </button>
+          <div class="hint" id="voiceListStatus">Upar ElevenLabs API key daal ke ye button dabao — tumhare account ki <b>saari voices</b> (pre-made, tumhari clone / Voice Design wali, aur Library se add ki hui) neeche list me aa jayengi. Phir Muse 1 aur Muse 2 ke liye alag-alag character choose kar lo — <b>Voice ID type karne ki zaroorat nahi</b>. Har voice ke saamne ▶ button se pehle sun bhi sakte ho.</div>
         </div>
         <div class="field">
-          <label for="elvoice2">Muse 2 ki ElevenLabs Voice ID</label>
-          <input id="elvoice2" type="text" placeholder="Muse 2 ke liye alag Voice ID (khali = Muse 1 wali)" autocomplete="off" />
-          <div class="hint">Muse 2 ko alag pehchan deni ho to yahan uski Voice ID daalo — wahi tareeka: ElevenLabs → Voices → pasand ki voice → Voice ID copy → yahan paste. Khali chhoda to Muse 2 bhi Kishan v4 me bolega.</div>
+          <label for="elvoice1">Muse 1 ki voice (character)</label>
+          <div class="voicerow">
+            <select id="elvoice1">
+              <option value="C8wZRioDZqA6fkwDW6Df">Kishan v4 — tumhari story wali voice (default)</option>
+            </select>
+            <button class="prevbtn" id="prevVoice1" type="button" aria-label="Muse 1 ki voice suno"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>
+          </div>
+          <div class="hint">Default: <b>Kishan v4</b>. Upar se voices load karke list me se koi bhi character choose kar lo.</div>
+        </div>
+        <div class="field">
+          <label for="elvoice2">Muse 2 ki voice (character)</label>
+          <div class="voicerow">
+            <select id="elvoice2">
+              <option value="">Muse 1 wali hi voice</option>
+            </select>
+            <button class="prevbtn" id="prevVoice2" type="button" aria-label="Muse 2 ki voice suno"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>
+          </div>
+          <div class="hint">Muse 2 ko alag pehchan deni ho to list se alag voice choose karo. Ek sach: <b>Free plan par API se sirf Pre-made aur tumhari khud ki (clone / Voice Design) voices chalti hain</b> — Library se add ki hui dusron ki shared voice par 402 error aata hai, credits full hone par bhi. Aisi voice choose karne par app asli error dikha dega, taaki wajah saaf pata chale.</div>
         </div>
         <div class="field">
           <label>Call ki awaaz — test</label>
@@ -428,7 +470,8 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>
             Awaaz Test Karo — dono ki awaaz suno
           </button>
-          <div class="hint" id="voiceStatus">Test dabao — pehle Muse 1, phir Muse 2 apni ElevenLabs awaaz me bolega. Pasand na aaye to upar Voice ID badal ke Save kar do. (ElevenLabs key nahi daali ho to test browser wali purani awaaz me hoga.)</div>
+          <div class="hint" id="voiceStatus">Test dabao — pehle Muse 1, phir Muse 2 apni ElevenLabs awaaz me bolega. Pasand na aaye to upar list se voice badal ke Save kar do. (ElevenLabs key nahi daali ho to test browser wali purani awaaz me hoga.)</div>
+          <div class="errbox" id="voiceError" role="alert"></div>
         </div>
         <div class="field">
           <label for="ghtoken">GitHub Token — Bridge ke liye</label>
@@ -452,7 +495,7 @@
             <li>Call karo — agent uthaayega, "uthaaya" likha aayega, aur poori baat peeche chat me likhti jayegi.</li>
             <li>Sawal poochho ya baat karo — jawab hamesha milega, bina Command mode ke. Sirf kaam <b>final</b> karwana ho to flag wala <b>Command mode</b> on karke bhejo, tabhi woh final hukum mana jayega.</li>
             <li><b>Bridge</b> dabao to chat GitHub repo me chali jayegi — asli Muse 1 wahan padh ke kaam karega, jawab <b>Sync</b> se wapas aayega.</li>
-            <li><b>Awaaz:</b> Settings me ElevenLabs API key daalo to dono agents natural ElevenLabs awaaz me bolenge. Apni pasand ki character voice ke liye ElevenLabs ki Voices library se us voice ki <b>Voice ID</b> copy karke Muse 1 / Muse 2 ke box me daal do.</li>
+            <li><b>Awaaz:</b> Settings me ElevenLabs API key daalo to dono agents natural ElevenLabs awaaz me bolenge. Character voice ke liye <b>Saari Voices Load Karo</b> dabao — account ki saari voices list me aa jayengi, phir Muse 1 / Muse 2 ke liye alag-alag choose kar lo. Awaaz na aaye to app ElevenLabs ka <b>asli error</b> dikhata hai (jaise 402 ki asli wajah), taaki problem saaf pata chale.</li>
           </ol>
         </div>
       </div>
@@ -685,8 +728,8 @@
       // Awaaz / voice wala sawal — seedha jawab, steps ke saath
       if (/(awaaz|awaz|voice|sunai|sunayi|speaker|आवाज|आवाज़|सुनाई)/.test(t)) {
         return m1
-          ? "Awaaz ab ElevenLabs se aati hai bro — bilkul natural, AI jaisi. Scene ye hai: Settings me ElevenLabs API key daali ho to mera jawab ElevenLabs ki voice me bolta hai; Muse 1 ki default voice Kishan v4 hai, aur apni pasand ki character voice lagani ho to ElevenLabs ki Voices library se uski Voice ID copy karke Settings me Muse 1 / Muse 2 ke box me daal do. Key na daali ho to purani browser wali free awaaz aayegi — wahi ajeeb wali. Awaaz na aa rahi ho to: (1) Call screen par 'Awaaz' button on rakho, (2) phone ki volume badhao, (3) Settings me 'Awaaz Test Karo' dabake test karo."
-          : "Muse 1 ne tareeka bata diya bro, main ye add kar dun — mere liye alag character voice chahiye to Settings me 'Muse 2 ki ElevenLabs Voice ID' wale box me meri pasand ki voice ki ID daal dena, main usi me bolunga. Aur har jawab ke neeche 'Suno' button bhi hai, use dabake koi bhi jawab dobara awaaz me sun sakte ho.";
+          ? "Awaaz ab ElevenLabs se aati hai bro — bilkul natural, AI jaisi. Scene ye hai: Settings me ElevenLabs API key daali ho to mera jawab ElevenLabs ki voice me bolta hai; Muse 1 ki default voice Kishan v4 hai, aur apni pasand ka character lagana ho to Settings me 'Saari Voices Load Karo' dabao — account ki saari voices list me aa jayengi, wahan se Muse 1 / Muse 2 ke liye alag-alag choose kar lo, Voice ID type nahi karna padega. Key na daali ho to purani browser wali free awaaz aayegi — wahi ajeeb wali. Awaaz na aa rahi ho to: (1) Call screen par 'Awaaz' button on rakho, (2) phone ki volume badhao, (3) Settings me 'Awaaz Test Karo' dabake test karo — ElevenLabs fail ho to app uska asli error bhi dikhata hai, jaise 402 ki asli wajah (free plan par Library wali shared voice API se nahi chalti; Pre-made ya apni khud ki voice choose karo)."
+          : "Muse 1 ne tareeka bata diya bro, main ye add kar dun — mere liye alag character voice chahiye to Settings me voices load karke 'Muse 2 ki voice' wali list se meri pasand ki voice choose kar dena, main usi me bolunga. Aur har jawab ke neeche 'Suno' button bhi hai, use dabake koi bhi jawab dobara awaaz me sun sakte ho.";
       }
       // Kya-kya kar sakte ho — asli list
       if (/(kya[\s\S]{0,24}kar sakte|kar sakte ho|kya kya kar|kya-kya|features|madad kar|क्या[\s\S]{0,16}कर सकते|कर सकते हो)/.test(t)) {
@@ -910,10 +953,141 @@
        Muse 1 ki default voice: Kishan v4 (C8wZRioDZqA6fkwDW6Df).
        Muse 2 ke liye Settings me alag Voice ID daal sakte ho. */
     var elQueue = [], elPlaying = false, elAudio = null;
+    var elVoiceMeta = {}; // voice_id -> { name, preview, category } — picker se bharta hai
     function elVoiceId(agentId) {
       var id = agentId === "m2" ? (cfg.elvoice2 || "").trim() : "";
       if (!id) id = (cfg.elvoice1 || "").trim();
       return id || "C8wZRioDZqA6fkwDW6Df";
+    }
+    function elVoiceName(agentId) {
+      var id = elVoiceId(agentId);
+      var m = elVoiceMeta[id];
+      return m && m.name ? m.name : id;
+    }
+
+    /* ---- ElevenLabs ka ASLI error: status + code + message body se padho,
+       aur Hinglish me wajah bhi batao (jaise 402 = free plan par library voice) ---- */
+    function elErrFromText(status, t) {
+      var code = "", message = "";
+      try {
+        var j = JSON.parse(t);
+        var d = j && j.detail;
+        if (typeof d === "string") message = d;
+        else if (d) { code = d.status || ""; message = d.message || ""; }
+        if (!message && j && j.message) message = j.message;
+      } catch (e) {}
+      if (!message) message = (t || "").replace(/\s+/g, " ").slice(0, 220) || ("HTTP " + status);
+      var err = new Error("ElevenLabs " + status + (code ? " (" + code + ")" : "") + " — " + message);
+      err.status = status; err.code = code;
+      return err;
+    }
+    function elHintFor(err) {
+      var s = err && err.status;
+      var c = (((err && err.code) || "") + " " + ((err && err.message) || "")).toLowerCase();
+      if (s === 402 || /paid_plan|payment_required|library/.test(c)) {
+        return "Asli wajah: Free plan par ElevenLabs ki Library / shared voices API se nahi chalti — credits full hon tab bhi 402 aata hai. Hal: Settings me 'Saari Voices Load Karo' karke list se Pre-made ya apni khud ki (clone / Voice Design) voice choose karo — woh free plan par bhi chalti hai. Library wali character voice hi chalani hai to paid plan lagega.";
+      }
+      if (s === 401 || /invalid|unauthor|api.?key/.test(c)) {
+        return "Asli wajah: API key galat, purani ya revoke ho gayi lagti hai. ElevenLabs → Profile → API Key se nayi key bana ke Settings me daalo.";
+      }
+      if (s === 404 || /not.?found|does not exist/.test(c)) {
+        return "Asli wajah: Ye voice is account me nahi mili. 'Saari Voices Load Karo' karke list se voice dobara choose karo.";
+      }
+      if (s === 429 || /quota|rate.?limit|too many/.test(c)) {
+        return "Asli wajah: Quota ya rate limit khatm ho gayi hai. Thoda ruko, ya ElevenLabs dashboard me usage check karo.";
+      }
+      return "";
+    }
+    function showElError(err) {
+      var msg = (err && err.message) || String(err);
+      var hint = elHintFor(err);
+      var full = msg + (hint ? "\n" + hint : "");
+      var box = $("voiceError");
+      if (box) { box.innerHTML = "<b>ElevenLabs ka asli error</b>" + esc(full); box.classList.add("show"); }
+      var st = $("voiceStatus");
+      if (st) st.textContent = "Awaaz nahi aayi — ElevenLabs ka asli error upar laal box me hai, wajah ke saath.";
+      toast("ElevenLabs error: " + msg, 6500);
+      try { addMsg(state.call ? state.call.room : state.room, "sys", "⚠ ElevenLabs awaaz fail — " + full); } catch (e) {}
+    }
+
+    /* ---- Voice picker: account ki SAARI voices list me lao ---- */
+    function elCatLabel(cat) {
+      if (cat === "premade") return "Pre-made · free plan par chalegi";
+      if (cat === "cloned") return "Tumhari clone · free plan par chalegi";
+      if (cat === "generated") return "Voice Design wali · free plan par chalegi";
+      if (cat === "professional") return "Professional clone";
+      return cat || "voice";
+    }
+    function fillElSelect(sel, voices, currentId, allowSame) {
+      if (!sel) return;
+      sel.innerHTML = "";
+      if (allowSame) {
+        var o0 = document.createElement("option");
+        o0.value = ""; o0.textContent = "Muse 1 wali hi voice";
+        sel.appendChild(o0);
+      }
+      voices.forEach(function (v) {
+        var o = document.createElement("option");
+        o.value = v.voice_id;
+        o.textContent = (v.name || v.voice_id) + " — " + elCatLabel(v.category);
+        sel.appendChild(o);
+      });
+      // Pehle se saved voice list me na ho to uska option alag se jodo — saved choice na khoye
+      if (currentId && !elVoiceMeta[currentId]) {
+        var os = document.createElement("option");
+        os.value = currentId;
+        os.textContent = currentId === "C8wZRioDZqA6fkwDW6Df" ? "Kishan v4 — tumhari story wali voice (saved)" : "Saved voice — " + currentId;
+        sel.appendChild(os);
+      }
+      sel.value = currentId || "";
+      if (sel.selectedIndex < 0 && sel.options.length) sel.selectedIndex = 0;
+    }
+    function loadElVoices() {
+      var key = $("elkey").value.trim();
+      var st = $("voiceListStatus");
+      if (!key) { st.textContent = "Pehle upar ElevenLabs API key daalo, phir 'Saari Voices Load Karo' dabao."; toast("Pehle ElevenLabs API key daalo."); return; }
+      cfg.elKey = key;
+      var btn = $("loadVoices");
+      btn.disabled = true;
+      st.textContent = "Voices load ho rahi hain…";
+      fetch("https://api.elevenlabs.io/v1/voices", { headers: { "xi-api-key": key } })
+        .then(function (res) {
+          if (!res.ok) return res.text().then(function (t) { throw elErrFromText(res.status, t); });
+          return res.json();
+        })
+        .then(function (data) {
+          var voices = (data && data.voices) || [];
+          elVoiceMeta = {};
+          voices.forEach(function (v) { elVoiceMeta[v.voice_id] = { name: v.name, preview: v.preview_url, category: v.category }; });
+          fillElSelect($("elvoice1"), voices, ($("elvoice1").value || cfg.elvoice1 || "C8wZRioDZqA6fkwDW6Df"), false);
+          fillElSelect($("elvoice2"), voices, ($("elvoice2").value || cfg.elvoice2 || ""), true);
+          st.textContent = voices.length + " voices mil gayi ✓ — ab Muse 1 aur Muse 2 ke liye neeche list se alag-alag character choose karo. (Free plan par Pre-made aur tumhari apni voices hi API se chalengi; Library wali shared voice par 402 aayega aur app asli wajah dikha dega.)";
+          toast(voices.length + " voices load ho gayi ✓ — list se choose karo.");
+        })
+        .catch(function (err) {
+          showElError(err);
+          st.textContent = "Voices load nahi hui — asli error neeche 'Awaaz Test' wale hisse ke laal box me hai.";
+        })
+        .then(function () { btn.disabled = false; });
+    }
+    function previewVoice(agentId) {
+      var sel = $(agentId === "m2" ? "elvoice2" : "elvoice1");
+      var id = sel ? sel.value : "";
+      if (agentId === "m2" && !id) id = $("elvoice1").value;
+      var meta = elVoiceMeta[id];
+      if (meta && meta.preview) {
+        var a = new Audio(meta.preview);
+        var p = a.play();
+        if (p && p.catch) p.catch(function () { toast("Preview nahi baja — Awaaz Test se suno."); });
+        toast((meta.name || "Voice") + " ki awaaz suno…");
+        return;
+      }
+      // Preview sample nahi hai to chhota TTS test — asli error bhi yahi dikhega
+      cfg.elKey = $("elkey").value.trim();
+      cfg.elvoice1 = $("elvoice1").value || "C8wZRioDZqA6fkwDW6Df";
+      cfg.elvoice2 = $("elvoice2").value;
+      if (!cfg.elKey) { toast("Preview ke liye pehle ElevenLabs API key daalo, phir 'Saari Voices Load Karo' dabao."); return; }
+      elSpeak("Namaste, ye meri awaaz ka chhota sa test hai.", agentId);
     }
     function elChunks(text) {
       // Lambe jawab ko ~450 akshar ke tukdo me baanto — har tukda ek API call,
@@ -957,7 +1131,10 @@
           voice_settings: { stability: 0.5, similarity_boost: 0.75 }
         })
       }).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) {
+          // Asli error body padho — sirf "HTTP 402" nahi, ElevenLabs ne jo wajah bheji woh dikhao
+          return res.text().then(function (t) { throw elErrFromText(res.status, t); });
+        }
         return res.blob();
       }).then(function (blob) {
         if (!elPlaying) return; // beech me call kat gayi / awaaz band ho gayi
@@ -975,7 +1152,7 @@
       }).catch(function (err) {
         elPlaying = false;
         elQueue = [];
-        toast("ElevenLabs awaaz nahi aayi (" + err.message + ") — key check karo, abhi browser wali awaaz se bol raha hun.");
+        showElError(err);
         if ("speechSynthesis" in window) {
           ttsVoices().then(function (v) { speakNow(item.text, item.agentId, v); });
         } else elReleaseMic();
@@ -1296,12 +1473,23 @@
     }
 
     /* ---------------- Settings ---------------- */
+    function ensureElOption(sel, id) {
+      if (!sel || !id) return;
+      for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === id) return; }
+      var o = document.createElement("option");
+      o.value = id;
+      o.textContent = id === "C8wZRioDZqA6fkwDW6Df" ? "Kishan v4 — tumhari story wali voice (saved)" : "Saved voice — " + id;
+      sel.appendChild(o);
+    }
     function openSettings() {
       $("key1").value = cfg.key1; $("key2").value = cfg.key2;
       $("ghtoken").value = cfg.gh; $("repo").value = cfg.repo;
       $("model").value = cfg.model; $("vlang").value = cfg.lang;
       $("elkey").value = cfg.elKey;
-      $("elvoice1").value = cfg.elvoice1; $("elvoice2").value = cfg.elvoice2;
+      ensureElOption($("elvoice1"), cfg.elvoice1);
+      $("elvoice1").value = cfg.elvoice1;
+      ensureElOption($("elvoice2"), cfg.elvoice2);
+      $("elvoice2").value = cfg.elvoice2;
       $("sheetWrap").classList.add("open");
     }
     function closeSettings() { $("sheetWrap").classList.remove("open"); }
@@ -1372,6 +1560,9 @@
     $("sheetClose").addEventListener("click", closeSettings);
     $("sheetScrim").addEventListener("click", closeSettings);
     $("saveSettings").addEventListener("click", saveSettings);
+    $("loadVoices").addEventListener("click", loadElVoices);
+    $("prevVoice1").addEventListener("click", function () { previewVoice("m1"); });
+    $("prevVoice2").addEventListener("click", function () { previewVoice("m2"); });
     $("voiceTest").addEventListener("click", function () {
       var st = $("voiceStatus");
       // Test ke liye abhi bhare hue values hi use karo — Save dabana zaroori nahi
@@ -1379,7 +1570,7 @@
       cfg.elvoice1 = $("elvoice1").value.trim() || "C8wZRioDZqA6fkwDW6Df";
       cfg.elvoice2 = $("elvoice2").value.trim();
       if (cfg.elKey) {
-        st.textContent = "ElevenLabs se awaaz ban rahi hai — pehle Muse 1 (" + elVoiceId("m1") + "), phir Muse 2 (" + elVoiceId("m2") + ") bolega. Internet se awaaz aati hai, ek-do second lag sakte hain…";
+        st.textContent = "ElevenLabs se awaaz ban rahi hai — pehle Muse 1 (" + elVoiceName("m1") + "), phir Muse 2 (" + elVoiceName("m2") + ") bolega. Internet se awaaz aati hai, ek-do second lag sakte hain… Awaaz na aaye to ElevenLabs ka asli error neeche laal box me dikhega.";
         elSpeak("Namaste Harry, main Muse 1 hun. Ye meri ElevenLabs wali natural awaaz ka test hai — call par bhi yahi awaaz aayegi.", "m1");
         elSpeak("Aur main Muse 2 hun. Agar meri awaaz alag rakhni ho, to Settings me mere liye alag Voice ID daal do.", "m2");
         return;
