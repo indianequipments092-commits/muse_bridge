@@ -265,6 +265,17 @@
       }
       .loadbtn:active{ transform:scale(.98); }
       .loadbtn:disabled{ opacity:.55; }
+      .librow{ display:flex; gap:8px; margin-top:10px; }
+      .librow input{
+        flex:1; min-width:0; border:1px solid var(--line); background:var(--surface2); color:var(--text);
+        border-radius:12px; padding:11px 13px; font-family:inherit; font-size:15.5px;
+      }
+      .libbtn{
+        flex:none; min-height:48px; border-radius:12px; background:var(--surface2);
+        border:1px solid var(--line); color:var(--text); font-weight:700; font-size:15px; padding:10px 15px;
+      }
+      .libbtn:active{ transform:scale(.97); }
+      .libbtn:disabled{ opacity:.55; }
       .errbox{
         display:none; margin-top:10px; background:#fdecec; border:1px solid #e5a3a8; color:#7a1620;
         border-radius:12px; padding:10px 13px; font-size:13.5px; white-space:pre-wrap; word-break:break-word;
@@ -427,6 +438,12 @@
             Saari Voices Load Karo
           </button>
           <div class="hint" id="voiceListStatus">Button dabao — account ki saari voices list me aa jayengi, phir Muse 1 / Muse 2 ke liye choose kar lo. Voice ID type nahi karna padega. 🇮🇳 <b>'Free Indian voice'</b> label wali voices (Hindi-verified + pre-made) list me sabse upar dikhengi — wahi free plan par chalti hain aur dono agents ki default hain.</div>
+          <div class="librow">
+            <input id="libSearch" type="text" placeholder="Library me naam se dhoondo — Raju, Priya, Hindi…" autocomplete="off" />
+            <button class="libbtn" id="libSearchBtn" type="button">Library Dhoondo</button>
+          </div>
+          <div class="hint">Sirf account ki voices nahi — ElevenLabs ki <b>shared Library</b> se bhi Hindi/Indian character voices picker me aati hain. Naam likh ke <b>Library Dhoondo</b> dabao, ya khali chhod ke dabao to saari Hindi library voices load ho jayengi. Har library voice par <b>Free ✓</b> ya <b>Premium</b> label dikhega.</div>
+          <div class="hint" id="libStatus"></div>
         </div>
         <div class="field">
           <label for="elvoice1">Muse 1 ki voice (character)</label>
@@ -436,7 +453,7 @@
             </select>
             <button class="prevbtn" id="prevVoice1" type="button" aria-label="Muse 1 ki voice suno"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>
           </div>
-          <div class="hint">Default: account ki 🇮🇳 <b>Free Indian voice</b> — Hindi-verified pre-made voice, jo free plan par chalti hai aur Hindi sahi bolti hai. 'Saari Voices Load Karo' dabate hi woh apne aap set ho jayegi. Library wali Indian voices (Raju, Mahi, Kishan) free plan par 402 deti hain, isliye woh default nahi hain.</div>
+          <div class="hint">Default: account ki 🇮🇳 <b>Free Indian voice</b> — Hindi-verified pre-made voice, jo free plan par chalti hai aur Hindi sahi bolti hai. 'Saari Voices Load Karo' dabate hi woh apne aap set ho jayegi. Picker ke neeche <b>'ElevenLabs Library'</b> group me aur Indian characters milenge — har ek par <b>Free ✓ / Premium</b> label hai. Library voice choose karke <b>Awaaz Test</b> dabao: awaaz aayi to free plan par chalti hai, 402 aaya to woh Premium hai.</div>
         </div>
         <div class="field">
           <label for="elvoice2">Muse 2 ki voice (character)</label>
@@ -446,7 +463,7 @@
             </select>
             <button class="prevbtn" id="prevVoice2" type="button" aria-label="Muse 2 ki voice suno"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>
           </div>
-          <div class="hint">Default: Muse 1 wali hi 🇮🇳 Free Indian voice. Alag pehchan chahiye to list se dusri pre-made voice choose karo. Free plan par sirf Pre-made aur apni khud ki voices chalti hain — Library wali shared voice (Raju, Mahi, Kishan jaisi) par 402 aata hai.</div>
+          <div class="hint">Default: Muse 1 wali hi 🇮🇳 Free Indian voice. Alag pehchan chahiye to list se dusri voice choose karo — account ki pre-made voices free plan par chalti hain, aur Library group me <b>Free ✓</b> label wali Indian voices bhi try kar sakte ho (pakka pata Awaaz Test se chalega — 402 aaya matlab woh voice free plan par nahi chalegi).</div>
         </div>
         <div class="field">
           <label>Call ki awaaz — test</label>
@@ -956,6 +973,9 @@
        chun sakte ho. */
     var elQueue = [], elPlaying = false, elAudio = null;
     var elVoiceMeta = {}; // voice_id -> { name, preview, category } — picker se bharta hai
+    var elAccountVoices = []; // account ki voices — picker dobara bharne ke liye
+    var libVoices = [];       // ElevenLabs shared Library se aayi Hindi/Indian voices
+    var elLibAdded = {};      // voice_id -> true (library voice ko account me add karne ki koshish ho chuki)
     function elKnownName(id) {
       if (id === RAJU_ID) return "Raju";
       if (id === MAHI_ID) return "Mahi";
@@ -999,7 +1019,7 @@
       var s = err && err.status;
       var c = (((err && err.code) || "") + " " + ((err && err.message) || "")).toLowerCase();
       if (s === 402 || /paid_plan|payment_required|library/.test(c)) {
-        return "Asli wajah: Free plan par ElevenLabs ki Library / shared voices API se nahi chalti — credits full hon tab bhi 402 aata hai. Hal: Settings me 'Saari Voices Load Karo' karke list se Pre-made ya apni khud ki (clone / Voice Design) voice choose karo — woh free plan par bhi chalti hai. Library wali character voice hi chalani hai to paid plan lagega.";
+        return "Asli wajah: Free plan par ElevenLabs ki Library / shared voices API se nahi chalti — credits full hon tab bhi 402 aata hai. Picker me jis Library voice par 'Premium' label hai, us par ye 402 pakka aayega. Hal: list se Pre-made, apni khud ki (clone / Voice Design), ya Library group me 'Free ✓' label wali voice choose karke Awaaz Test se dobara check karo. Library wali Premium character voice hi chalani hai to paid plan lagega.";
       }
       if (s === 401 || /invalid|unauthor|api.?key/.test(c)) {
         return "Asli wajah: API key galat, purani ya revoke ho gayi lagti hai. ElevenLabs → Profile → API Key se nayi key bana ke Settings me daalo.";
@@ -1051,6 +1071,21 @@
       if (cat === "professional") return "Professional clone";
       return cat || "voice";
     }
+    function libFreeState(v) {
+      // Shared library ki voice par ElevenLabs khud batata hai ki free-plan
+      // wale use kar sakte hain ya nahi (free_users_allowed). Field na mile
+      // to null — matlab "pakka nahi, Awaaz Test se pata chalega".
+      if (!v) return null;
+      if (v.free_users_allowed === true) return true;
+      if (v.free_users_allowed === false) return false;
+      return null;
+    }
+    function libOptionLabel(v) {
+      var fs = libFreeState(v);
+      var fl = fs === true ? "Free ✓ — free plan par chal sakti hai"
+        : (fs === false ? "Premium — free plan par 402 aayega" : "Library — Free/Premium Awaaz Test se pata chalega");
+      return (v.name || v.voice_id) + " · 🇮🇳 Library voice — " + fl;
+    }
     function fillElSelect(sel, voices, currentId, allowSame) {
       if (!sel) return;
       sel.innerHTML = "";
@@ -1072,6 +1107,19 @@
         o.textContent = (v.name || v.voice_id) + tag + " — " + elCatLabel(v.category);
         sel.appendChild(o);
       });
+      // ElevenLabs shared Library ki Hindi/Indian voices — alag group me,
+      // har voice par Free ✓ / Premium label ke saath
+      if (libVoices.length) {
+        var grp = document.createElement("optgroup");
+        grp.label = "ElevenLabs Library — Hindi / Indian characters";
+        libVoices.forEach(function (v) {
+          var lo = document.createElement("option");
+          lo.value = v.voice_id;
+          lo.textContent = libOptionLabel(v);
+          grp.appendChild(lo);
+        });
+        sel.appendChild(grp);
+      }
       // Pehle se saved voice list me na ho to uska option alag se jodo — saved choice na khoye
       if (currentId && !elVoiceMeta[currentId]) {
         var os = document.createElement("option");
@@ -1100,6 +1148,11 @@
           var voices = (data && data.voices) || [];
           elVoiceMeta = {};
           voices.forEach(function (v) { elVoiceMeta[v.voice_id] = { name: v.name, preview: v.preview_url, category: v.category, labels: v.labels || {} }; });
+          // Library voices ki meta na ude — dobara jod do
+          libVoices.forEach(function (v) {
+            if (!elVoiceMeta[v.voice_id]) elVoiceMeta[v.voice_id] = { name: v.name, preview: v.preview_url, category: "library", lib: true, free: libFreeState(v), owner: v.public_owner_id || (v.sharing && v.sharing.public_owner_id) || "" };
+          });
+          elAccountVoices = voices;
           // 🇮🇳 Free Indian voices (Hindi-verified + pre-made) sabse upar
           voices.sort(function (a, b) { return freeRank(b) - freeRank(a); });
           // 🇮🇳 Free Indian voice = Hindi-verified + PRE-MADE — wahi dono
@@ -1124,12 +1177,101 @@
             st.textContent = voices.length + " voices mil gayi — lekin is account me koi 🇮🇳 Hindi-verified PRE-MADE voice nahi mili. Saaf baat: free plan par sirf pre-made voices chalti hain — Library wali Indian voices (Raju, Mahi, Kishan jaisi) API se 402 dengi. List se koi pre-made voice choose kar lo; Library voices ke liye paid plan lagega.";
             toast("Hindi-verified pre-made voice nahi mili — free plan par sirf pre-made voices chalti hain.", 5000);
           }
+          // Saath me shared Library ki Hindi/Indian voices bhi load karo
+          loadLibraryVoices("");
         })
         .catch(function (err) {
           showElError(err);
           st.textContent = "Voices load nahi hui — asli error neeche 'Awaaz Test' wale hisse ke laal box me hai.";
         })
         .then(function () { btn.disabled = false; });
+    }
+    /* ---- Shared Library: ElevenLabs ki public Hindi/Indian voices ----
+       Account ki list ke alawa library se bhi characters lao, taaki Harry
+       koi bhi Indian character choose kar sake. Har voice par Free ✓ ya
+       Premium label — aur pakka faisla Awaaz Test se hota hai (402 = Premium). */
+    function fetchSharedVoices(params) {
+      var qs = Object.keys(params).filter(function (k) { return params[k] !== undefined && params[k] !== ""; })
+        .map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+      return fetch("https://api.elevenlabs.io/v1/shared-voices?" + qs, { headers: { "xi-api-key": cfg.elKey } })
+        .then(function (res) {
+          if (!res.ok) return res.text().then(function (t) { throw elErrFromText(res.status, t); });
+          return res.json();
+        })
+        .then(function (data) { return (data && data.voices) || []; });
+    }
+    function loadLibraryVoices(term) {
+      term = (term || "").trim();
+      var key = $("elkey").value.trim();
+      var st = $("libStatus");
+      if (!key) { if (st) st.textContent = "Pehle upar ElevenLabs API key daalo, phir Library dhoondo."; toast("Pehle ElevenLabs API key daalo."); return; }
+      cfg.elKey = key;
+      var btn = $("libSearchBtn");
+      if (btn) btn.disabled = true;
+      if (st) st.textContent = "Library se Hindi/Indian voices dhoondh rahi hain…";
+      // Ek khoj Hindi-filter ke saath, aur naam likha ho to bina filter ke
+      // bhi — taaki naam wali voice language-tag alag ho tab bhi mil jaye
+      var jobs = [fetchSharedVoices({ page_size: 100, language: "hi", search: term })];
+      if (term) jobs.push(fetchSharedVoices({ page_size: 100, search: term }).catch(function () { return []; }));
+      Promise.all(jobs).then(function (lists) {
+        var seen = {}, merged = [];
+        lists.forEach(function (list) {
+          list.forEach(function (v) {
+            if (!v || !v.voice_id || seen[v.voice_id]) return;
+            seen[v.voice_id] = true;
+            merged.push(v);
+          });
+        });
+        var accIds = {};
+        elAccountVoices.forEach(function (v) { accIds[v.voice_id] = true; });
+        libVoices = merged.filter(function (v) { return !accIds[v.voice_id]; });
+        libVoices.forEach(function (v) {
+          elVoiceMeta[v.voice_id] = {
+            name: v.name, preview: v.preview_url, category: "library", lib: true,
+            free: libFreeState(v),
+            owner: v.public_owner_id || (v.sharing && v.sharing.public_owner_id) || ""
+          };
+        });
+        // Free ✓ wali pehle, phir naam ke hisaab se
+        libVoices.sort(function (a, b) {
+          var fa = libFreeState(a) === true ? 0 : 1, fb = libFreeState(b) === true ? 0 : 1;
+          if (fa !== fb) return fa - fb;
+          return String(a.name || "").localeCompare(String(b.name || ""));
+        });
+        var cur1 = $("elvoice1").value || cfg.elvoice1;
+        var cur2 = $("elvoice2").value || cfg.elvoice2;
+        fillElSelect($("elvoice1"), elAccountVoices, cur1, false);
+        fillElSelect($("elvoice2"), elAccountVoices, cur2, true);
+        $("elvoice1").value = cur1 || "";
+        $("elvoice2").value = cur2 || "";
+        var freeCount = 0;
+        libVoices.forEach(function (v) { if (libFreeState(v) === true) freeCount++; });
+        if (st) {
+          if (libVoices.length) {
+            st.textContent = "Library se " + libVoices.length + " Hindi/Indian voices mil gayi ✓" + (freeCount ? " — inme " + freeCount + " par 'Free ✓' label hai." : " — kisi par pakka 'Free ✓' label nahi mila, isliye har voice ka asli faisla Awaaz Test se hoga.") + " Upar dono pickers me neeche 'ElevenLabs Library' group me har voice par Free / Premium label dikhega. Koi bhi choose karke 'Awaaz Test Karo' dabao — awaaz aayi to free plan par chalti hai, 402 aaya to woh Premium hai.";
+            toast("Library voices load ✓ — " + libVoices.length + " Indian characters picker me aa gaye");
+          } else {
+            st.textContent = "Library me" + (term ? " '" + term + "' naam se" : "") + " koi Hindi/Indian voice nahi mili. Naam badal ke dekho, ya search khali chhod ke 'Library Dhoondo' dabao — saari Hindi voices aa jayengi.";
+          }
+        }
+      }).catch(function (err) {
+        showElError(err);
+        if (st) st.textContent = "Library voices load nahi hui — ElevenLabs ka asli error neeche 'Awaaz Test' wale hisse ke laal box me hai.";
+      }).then(function () { if (btn) btn.disabled = false; });
+    }
+    /* Library voice ko TTS se pehle account me add karne ki koshish —
+       shared voice bina add kiye API par aksar nahi milti. Add fail ho
+       (jaise free plan par 402) to chup-chaap aage badho: asli faisla
+       TTS wali call degi, aur usi ka error Awaaz Test me dikhega. */
+    function elEnsureLibVoice(id) {
+      var m = elVoiceMeta[id];
+      if (!m || !m.lib || !m.owner || elLibAdded[id]) return Promise.resolve();
+      elLibAdded[id] = true;
+      return fetch("https://api.elevenlabs.io/v1/voices/add-sharing-voice/" + encodeURIComponent(m.owner) + "/" + encodeURIComponent(id), {
+        method: "POST",
+        headers: { "xi-api-key": cfg.elKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ new_name: m.name || "Library voice" })
+      }).then(function () {}, function () {});
     }
     function previewVoice(agentId) {
       var sel = $(agentId === "m2" ? "elvoice2" : "elvoice1");
@@ -1176,7 +1318,10 @@
       // language_code "hi" + stability kam (0.35) = Hindi shabd apni asli
       // dhun me bolte hain, angrezi lehje me nahi. Pehle eleven_v3 try karo —
       // woh Hindi pronunciation me sabse aage hai.
-      return fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(elVoiceId(item.agentId)), {
+      // Library wali voice ho to pehle account me add karne ki koshish karo,
+      // phir TTS — taaki Awaaz Test ka result asli ho (chalegi ya 402).
+      return elEnsureLibVoice(elVoiceId(item.agentId)).then(function () {
+        return fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(elVoiceId(item.agentId)), {
         method: "POST",
         headers: { "xi-api-key": cfg.elKey, "Content-Type": "application/json", "Accept": "audio/mpeg" },
         body: JSON.stringify({
@@ -1191,6 +1336,7 @@
           return res.text().then(function (t) { throw elErrFromText(res.status, t); });
         }
         return res.blob();
+      });
       });
     }
     function elPlayNext() {
@@ -1664,6 +1810,8 @@
     $("sheetScrim").addEventListener("click", closeSettings);
     $("saveSettings").addEventListener("click", saveSettings);
     $("loadVoices").addEventListener("click", loadElVoices);
+    $("libSearchBtn").addEventListener("click", function () { loadLibraryVoices($("libSearch").value); });
+    $("libSearch").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); loadLibraryVoices($("libSearch").value); } });
     $("prevVoice1").addEventListener("click", function () { previewVoice("m1"); });
     $("prevVoice2").addEventListener("click", function () { previewVoice("m2"); });
     $("voiceTest").addEventListener("click", function () {
