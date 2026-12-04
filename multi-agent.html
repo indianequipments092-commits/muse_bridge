@@ -112,7 +112,15 @@
       .msg.me .bubble{ background:var(--mesoft); border-color:transparent; border-radius:18px 6px 18px 18px; }
       .msg.me .who{ color:var(--me); }
       .msg.m1 .who{ color:var(--m1); } .msg.m2 .who{ color:var(--m2); }
-      .meta{ font-size:11.5px; color:var(--muted); margin:3px 3px 0; }
+      .meta{ font-size:11.5px; color:var(--muted); margin:3px 3px 0; display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+      .msg.me .meta{ flex-direction:row-reverse; }
+      .speakbtn{
+        display:inline-flex; align-items:center; gap:4px; min-height:26px; padding:2px 9px;
+        border-radius:999px; border:1px solid var(--line); background:var(--surface2);
+        color:var(--text); font-size:12px; font-weight:700;
+      }
+      .speakbtn:active{ transform:scale(.94); }
+      .speakbtn.playing{ background:var(--ok); border-color:transparent; color:#fff; }
       .cmdbadge{
         font-size:11px; font-weight:700; color:#fff; background:var(--danger);
         padding:2px 8px; border-radius:999px; letter-spacing:.02em;
@@ -235,6 +243,12 @@
         width:100%; min-height:50px; border-radius:14px; background:var(--accent); color:#fff;
         font-weight:700; font-size:16.5px; margin-top:4px;
       }
+      .testbtn{
+        width:100%; min-height:48px; border-radius:12px; background:var(--surface2);
+        border:1px solid var(--line); color:var(--text); font-weight:700; font-size:15.5px;
+        display:flex; align-items:center; justify-content:center; gap:8px;
+      }
+      .testbtn:active{ transform:scale(.98); }
       .howto{ background:var(--surface2); border:1px solid var(--line); border-radius:14px; padding:12px 15px; font-size:14px; margin-top:16px; }
       .howto b{ display:block; margin-bottom:5px; font-size:14.5px; }
       .howto ol{ margin:0; padding-left:19px; color:var(--muted); }
@@ -388,7 +402,15 @@
             <option value="en-IN">English (India) — Hinglish Roman me likhega</option>
             <option value="hi-IN">Hindi — Devanagari me likhega</option>
           </select>
-          <div class="hint">Mic se bolne par text kis script me aaye. Note: Firefox me voice typing nahi chalti — Chrome me kholo to mic chalega. Awaaz (jawab sunna) dono me chalti hai.</div>
+          <div class="hint">Mic se bolne par text kis script me aaye. Note: Firefox me voice typing nahi chalti aur awaaz bhi kabhi-kabhi nahi aati — Chrome me kholo to dono chalenge.</div>
+        </div>
+        <div class="field">
+          <label>Call ki awaaz — test</label>
+          <button class="testbtn" id="voiceTest" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>
+            Awaaz Test Karo
+          </button>
+          <div class="hint" id="voiceStatus">Call par agent ki awaaz yahi engine bolta hai. Test dabao — agar test awaaz sunai de, to call par bhi aayegi. Na sunai de to phone ki volume badhao, ya is page ko Chrome me kholo.</div>
         </div>
         <div class="field">
           <label for="ghtoken">GitHub Token — Bridge ke liye</label>
@@ -432,12 +454,12 @@
       m1: {
         id: "m1", short: "M1", name: "Muse 1", aka: "Gemini 1",
         folder: "to-main", pitch: 1.05, rate: 1.0,
-        sys: "Tum Muse 1 ho — Harry ke main Muse. Dusra agent Muse 2 hai (Gemini 2). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah, chhota aur saaf jawab do — 2-4 line se zyada nahi, jab tak detail na manga jaye. Ye sirf baat-cheet hai: jab tak Harry koi message COMMAND mode me na bheje (us par [FINAL COMMAND] likha hoga), koi kaam final mat mano, sirf baat karo aur plan banao. [FINAL COMMAND] mile to saaf confirm karo ki hukum mil gaya aur tum use bridge ke through asli Muse 1 tak pahuncha doge. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge se hota hai."
+        sys: "Tum Muse 1 ho — Harry ke main Muse. Dusra agent Muse 2 hai (Gemini 2). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah, chhota aur saaf jawab do — 2-4 line se zyada nahi, jab tak detail na manga jaye. Ye sirf baat-cheet hai: jab tak Harry koi message COMMAND mode me na bheje (us par [FINAL COMMAND] likha hoga), koi kaam final mat mano, sirf baat karo aur plan banao. [FINAL COMMAND] mile to saaf confirm karo ki hukum mil gaya aur tum use bridge ke through asli Muse 1 tak pahuncha doge. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge se hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to use ye check karne ko bolo: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
       },
       m2: {
         id: "m2", short: "M2", name: "Muse 2", aka: "Gemini 2",
         folder: "to-dusra", pitch: 0.82, rate: 0.97,
-        sys: "Tum Muse 2 ho — Harry ke dusre Muse (Dimaag Hila De wale). Pehla agent Muse 1 hai (Gemini 1). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah, chhota aur saaf jawab do — 2-4 line se zyada nahi, jab tak detail na manga jaye. Muse 1 ki baat dohrao mat; apni alag raay ya agla step do. Ye sirf baat-cheet hai: jab tak Harry koi message COMMAND mode me na bheje (us par [FINAL COMMAND] likha hoga), koi kaam final mat mano. [FINAL COMMAND] mile to confirm karo ki hukum mil gaya. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge ke through hota hai."
+        sys: "Tum Muse 2 ho — Harry ke dusre Muse (Dimaag Hila De wale). Pehla agent Muse 1 hai (Gemini 1). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah, chhota aur saaf jawab do — 2-4 line se zyada nahi, jab tak detail na manga jaye. Muse 1 ki baat dohrao mat; apni alag raay ya agla step do. Ye sirf baat-cheet hai: jab tak Harry koi message COMMAND mode me na bheje (us par [FINAL COMMAND] likha hoga), koi kaam final mat mano. [FINAL COMMAND] mile to confirm karo ki hukum mil gaya. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge ke through hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to use ye check karne ko bolo: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
       }
     };
 
@@ -505,12 +527,24 @@
       var av = msg.who === "me" ? "H" : AGENTS[msg.who].short;
       var tag = msg.who === "me" ? "" : '<span class="tag">' + AGENTS[msg.who].aka + "</span>";
       var cmd = msg.cmd ? '<span class="cmdbadge">FINAL COMMAND</span>' : "";
+      var suno = msg.who === "me" ? "" :
+        '<button class="speakbtn" type="button" title="Ye jawab awaaz me suno" aria-label="Ye jawab awaaz me suno">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Suno</button>';
       div.innerHTML =
         '<div class="avatar ' + msg.who + '">' + av + "</div>" +
         '<div class="body"><p class="who">' + whoName(msg.who) + tag + cmd + "</p>" +
         '<div class="bubble">' + esc(msg.text) + "</div>" +
-        '<div class="meta">' + msg.time + (msg.meta ? " · " + esc(msg.meta) : "") + "</div></div>";
+        '<div class="meta"><span>' + msg.time + (msg.meta ? " · " + esc(msg.meta) : "") + "</span>" + suno + "</div></div>";
       chatEl.appendChild(div);
+      if (msg.who === "m1" || msg.who === "m2") {
+        var sb = div.querySelector(".speakbtn");
+        if (sb) sb.addEventListener("click", function () {
+          document.querySelectorAll(".speakbtn.playing").forEach(function (b) { b.classList.remove("playing"); });
+          sb.classList.add("playing");
+          speak(msg.text, msg.who, true);
+          setTimeout(function () { sb.classList.remove("playing"); }, 4000);
+        });
+      }
     }
     function renderRoom() {
       var r = ROOMS[state.room];
@@ -563,7 +597,8 @@
       return contents;
     }
 
-    function callGemini(agentId, room) {
+    function callGemini(agentId, room, attempt) {
+      attempt = attempt || 0;
       var key = agentKey(agentId);
       var url = "https://generativelanguage.googleapis.com/v1beta/models/" +
         encodeURIComponent(cfg.model || "gemini-3.5-flash-lite") + ":generateContent";
@@ -586,6 +621,16 @@
           if (!out) throw new Error("Khali jawab aaya");
           return out;
         });
+      }).catch(function (err) {
+        // Model busy (high demand / 429 / 503) ho to khud thoda ruk ke dobara try karo
+        var em = (err && err.message) || "";
+        var busy = /high demand|429|503|overloaded|RESOURCE_EXHAUSTED/i.test(em);
+        if (busy && attempt < 3) {
+          return new Promise(function (res) { setTimeout(res, 1800 * (attempt + 1)); }).then(function () {
+            return callGemini(agentId, room, attempt + 1);
+          });
+        }
+        throw err;
       });
     }
 
@@ -623,7 +668,12 @@
         return txt;
       }).catch(function (err) {
         hideTyping(agentId);
-        addMsg(room, agentId, "Bro, jawab lane me dikkat aayi: " + err.message + " — key aur model Settings me check kar lo.");
+        var em = (err && err.message) || "error";
+        if (/high demand|429|503|overloaded|RESOURCE_EXHAUSTED/i.test(em)) {
+          addMsg(room, agentId, "Bro, abhi model par bahut traffic hai (high demand) — maine 3 baar khud dobara try kiya, server abhi bhi busy hai. Ye hamesha wala error nahi hai, 1 minute ruk ke phir bolo, chal jayega.");
+        } else {
+          addMsg(room, agentId, "Bro, jawab lane me dikkat aayi: " + em + " — key aur model Settings me check kar lo.");
+        }
       });
     }
 
@@ -693,34 +743,100 @@
 
     /* ---------------- Speech: bolna (TTS) ---------------- */
     var ttsHold = false; // agent bol raha hai to mic uski awaaz na pakde
-    function speak(text, agentId) {
-      if (!("speechSynthesis" in window)) return;
-      if (state.call && !state.call.speaker) return;
+    var ttsWarned = false;
+    function ttsVoices() {
+      // Voices aksar pehli baar khali milti hain — load hone ka wait karo
+      return new Promise(function (resolve) {
+        if (!("speechSynthesis" in window)) { resolve([]); return; }
+        var v = window.speechSynthesis.getVoices();
+        if (v && v.length) { resolve(v); return; }
+        var done = false;
+        var finish = function () { if (!done) { done = true; resolve(window.speechSynthesis.getVoices() || []); } };
+        var prev = window.speechSynthesis.onvoiceschanged;
+        window.speechSynthesis.onvoiceschanged = function () { if (typeof prev === "function") { try { prev(); } catch (e) {} } finish(); };
+        setTimeout(finish, 800);
+      });
+    }
+    function ttsWarn() {
+      if (ttsWarned) return; ttsWarned = true;
+      if (state.call) callTranscriptNote("Is browser me awaaz (bolne) wala feature nahi mil raha — jawab sirf text me aayega. Awaaz ke liye is page ko Chrome me kholo.");
+      else toast("Is browser me awaaz nahi chalti — Chrome me kholo.");
+    }
+    function speak(text, agentId, force) {
+      if (!("speechSynthesis" in window)) { ttsWarn(); return; }
+      if (state.call && !state.call.speaker && !force) return;
+      var clean = String(text).replace(/[*#_`>]/g, "");
+      ttsVoices().then(function (voices) { speakNow(clean, agentId, voices); });
+    }
+    function speakChunks(text) {
+      // Lambe text ko chhote tukdo me baanto — mobile Chrome ek lambi awaaz
+      // beech me chup-chaap kaat deta hai, chhote tukde poore bajte hain
+      var parts = String(text).match(/[^.!?।\n]+[.!?।]?\s*/g) || [String(text)];
+      var chunks = [], cur = "";
+      parts.forEach(function (p) {
+        if (cur && (cur + p).length > 160) { chunks.push(cur.trim()); cur = p; }
+        else cur += p;
+      });
+      if (cur.trim()) chunks.push(cur.trim());
+      return chunks.length ? chunks : [String(text)];
+    }
+    function speakNow(text, agentId, voices) {
+      if (!("speechSynthesis" in window)) { ttsWarn(); return; }
       try {
-        var u = new SpeechSynthesisUtterance(text.replace(/[*#_`>]/g, ""));
-        u.lang = cfg.lang;
+        var ss = window.speechSynthesis;
+        ss.cancel(); // purani atki hui queue saaf — warna nayi awaaz kabhi aati hi nahi
+        var isHindi = /[ऀ-ॿ]/.test(text);
+        var lang = isHindi ? "hi-IN" : cfg.lang;
         var ag = AGENTS[agentId] || AGENTS.m1;
-        u.pitch = ag.pitch; u.rate = ag.rate;
-        var voices = window.speechSynthesis.getVoices();
-        var want = cfg.lang.split("-")[0];
-        var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(want) === 0; })[0];
-        if (v) u.voice = v;
+        var want = lang.split("-")[0];
+        var v = null, i;
+        for (i = 0; i < voices.length; i++) { if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(want) === 0) { v = voices[i]; break; } }
+        if (!v && isHindi) { for (i = 0; i < voices.length; i++) { if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("en") === 0) { v = voices[i]; break; } } }
         if (state.call && recogWant && recog) {
           ttsHold = true; recogWant = false;
           try { recog.stop(); } catch (e) {}
           updateMicUI();
         }
+        var chunks = speakChunks(text);
+        var pending = chunks.length;
+        var ticks = 0;
+        // Chrome mobile par awaaz ~15 sec par khud ruk jaati hai — resume() se jagate raho
+        var watchdog = setInterval(function () {
+          ticks++;
+          if (ticks > 24) { clearInterval(watchdog); return; }
+          try { ss.resume(); } catch (e) {}
+        }, 7000);
         var release = function () {
+          pending--;
+          if (pending > 0) return;
+          clearInterval(watchdog);
           if (ttsHold) {
             ttsHold = false;
             if (state.call && !state.call.muted) setTimeout(function () { if (state.call) startRecog("call"); }, 250);
           }
         };
-        u.onend = release; u.onerror = release;
-        window.speechSynthesis.speak(u);
+        chunks.forEach(function (c) {
+          var u = new SpeechSynthesisUtterance(c);
+          u.lang = lang; u.pitch = ag.pitch; u.rate = ag.rate;
+          if (v) u.voice = v;
+          u.onend = release; u.onerror = release;
+          ss.speak(u);
+        });
+        if (ss.paused) ss.resume();
       } catch (e) {}
     }
-    if ("speechSynthesis" in window) { window.speechSynthesis.onvoiceschanged = function () {}; }
+    function primeTTS() {
+      // Call button ke tap (user gesture) par awaaz engine jaga do —
+      // kuch mobile browsers bina gesture ke pehli awaaz bolte hi nahi
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.getVoices();
+        var u = new SpeechSynthesisUtterance(" ");
+        u.volume = 0;
+        window.speechSynthesis.speak(u);
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      } catch (e) {}
+    }
 
     /* ---------------- User message flow ---------------- */
     function onUserSpeech(text, fromCall) {
@@ -769,8 +885,10 @@
       $("callTimer").textContent = "Call lag rahi hai…";
       $("callWave").classList.remove("live");
       $("callOverlay").classList.add("open");
+      primeTTS();
       $("callFallback").classList.toggle("show", !SR);
-      if (!SR) callTranscriptNote("Is browser me voice typing nahi chalti (Firefox) — neeche likh ke bolo, jawab awaaz me aayega. Mic ke liye Chrome me kholo.");
+      if (!SR) callTranscriptNote("Is browser me voice typing nahi chalti (Firefox) — neeche likh ke bolo. Mic aur pakki awaaz ke liye is page ko Chrome me kholo.");
+      if (!("speechSynthesis" in window)) callTranscriptNote("Is browser me bolne (awaaz) wala feature hi nahi hai — jawab sirf text me aayega. Awaaz ke liye Chrome me kholo.");
 
       // Ek-ek karke agent uthata hai
       agents.forEach(function (a, i) {
@@ -1022,6 +1140,20 @@
     $("sheetClose").addEventListener("click", closeSettings);
     $("sheetScrim").addEventListener("click", closeSettings);
     $("saveSettings").addEventListener("click", saveSettings);
+    $("voiceTest").addEventListener("click", function () {
+      var st = $("voiceStatus");
+      if (!("speechSynthesis" in window)) {
+        st.textContent = "Is browser me awaaz wala feature hi nahi hai — is page ko Chrome me kholo, wahan awaaz chalegi.";
+        return;
+      }
+      primeTTS();
+      ttsVoices().then(function (voices) {
+        st.textContent = voices.length
+          ? "Awaaz engine ready hai — " + voices.length + " voice mili. Test bol raha hun, suno…"
+          : "Voice list khali mili — phir bhi bol ke dekhta hun. Na sunai de to is page ko Chrome me kholo.";
+        speakNow("Namaste Harry, ye awaaz ka test hai. Agar ye sunai diya, to call par bhi meri awaaz aayegi.", "m1", voices);
+      });
+    });
     document.querySelectorAll(".eye").forEach(function (b) {
       b.addEventListener("click", function () {
         var inp = $(b.getAttribute("data-eye"));
