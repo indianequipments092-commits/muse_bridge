@@ -1427,10 +1427,35 @@
     function ghHeaders() {
       return { "Authorization": "Bearer " + cfg.gh, "Accept": "application/vnd.github+json", "Content-Type": "application/json" };
     }
+    /* File GitHub par bhejo. File pehle se maujood ho to uski TAAZA sha ke
+       saath update karo. Sha mismatch wala 409 ("… is at X but expected Y …")
+       aaye to taaza sha leke ek baar khud hi dobara try karo — taaki woh
+       ajeeb hex-wala "Bridge fail" error na dikhe aur dobara na dabana pade. */
+    function ghPutFile(path, bodyText, commitMsg, isRetry) {
+      return fetch("https://api.github.com/repos/" + cfg.repo + "/contents/" + path, { headers: ghHeaders() })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (info) {
+          var payload = { message: commitMsg, content: b64encode(bodyText) };
+          if (info && info.sha) payload.sha = info.sha;
+          return fetch("https://api.github.com/repos/" + cfg.repo + "/contents/" + path, {
+            method: "PUT", headers: ghHeaders(), body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (res.ok) return true;
+            return res.json().then(function (d) {
+              var m = (d && d.message) || ("HTTP " + res.status);
+              var conflict = res.status === 409 || /is at .* but expected/i.test(m) || /sha.*wasn.t supplied/i.test(m);
+              if (conflict && !isRetry) return ghPutFile(path, bodyText, commitMsg, true);
+              if (conflict) throw new Error("GitHub par ye file isi beech badal gayi — ek baar phir Bridge dabao, ab chal jayega.");
+              throw new Error(m);
+            });
+          });
+        });
+    }
     function stampName() {
       var d = new Date();
       function p(n) { return (n < 10 ? "0" : "") + n; }
-      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + "-" + ("00" + d.getMilliseconds()).slice(-3) + "-" + Math.random().toString(36).slice(2, 6);
     }
     function bridgePush() {
       if (!cfg.gh) { openSettings(); toast("Pehle GitHub token daal do — Settings khul gayi hai."); return; }
@@ -1446,24 +1471,25 @@
         if (m.cmd) cmds.push(m.text.replace(/\n/g, " "));
       });
       var stamp = stampName();
-      var jobs = targets.map(function (a) {
-        var fname = stamp + "-multi-agent-" + room + ".md";
-        var body = "# Multi Agent Chat — " + ROOMS[room].title + "\n\n" +
-          "**From:** Harry (Multi Agent app)\n**For:** " + AGENTS[a].name + " (asli wala)\n**Date:** " + new Date().toLocaleString() + "\n\n" +
-          "## Baat-cheet\n\n" + lines.join("\n") + "\n\n" +
-          "## Final Commands (sirf ye follow karna)\n\n" +
-          (cmds.length ? cmds.map(function (c, i) { return (i + 1) + ". " + c; }).join("\n") : "(koi final command nahi — sirf baat hui hai, kaam shuru mat karna)") +
-          "\n\nJawab isi folder (" + AGENTS[a].folder + "/) me nayi file daal ke dena — Harry app me Sync karke padh lega.\n";
-        state.pushedFiles[fname] = true;
-        return fetch("https://api.github.com/repos/" + cfg.repo + "/contents/" + AGENTS[a].folder + "/" + fname, {
-          method: "PUT", headers: ghHeaders(),
-          body: JSON.stringify({ message: "Multi Agent chat for " + AGENTS[a].name, content: b64encode(body) })
-        }).then(function (res) {
-          if (!res.ok) return res.json().then(function (d) { throw new Error((d && d.message) || ("HTTP " + res.status)); });
-          return a;
+      var done = [];
+      var chain = Promise.resolve();
+      targets.forEach(function (a) {
+        // Ek-ek karke bhejo — dono file ek saath (parallel) bhejne par
+        // GitHub ki branch aapas me takra ke sha-conflict (409) de deti thi.
+        chain = chain.then(function () {
+          var fname = stamp + "-multi-agent-" + room + ".md";
+          var body = "# Multi Agent Chat — " + ROOMS[room].title + "\n\n" +
+            "**From:** Harry (Multi Agent app)\n**For:** " + AGENTS[a].name + " (asli wala)\n**Date:** " + new Date().toLocaleString() + "\n\n" +
+            "## Baat-cheet\n\n" + lines.join("\n") + "\n\n" +
+            "## Final Commands (sirf ye follow karna)\n\n" +
+            (cmds.length ? cmds.map(function (c, i) { return (i + 1) + ". " + c; }).join("\n") : "(koi final command nahi — sirf baat hui hai, kaam shuru mat karna)") +
+            "\n\nJawab isi folder (" + AGENTS[a].folder + "/) me nayi file daal ke dena — Harry app me Sync karke padh lega.\n";
+          state.pushedFiles[fname] = true;
+          return ghPutFile(AGENTS[a].folder + "/" + fname, body, "Multi Agent chat for " + AGENTS[a].name)
+            .then(function () { done.push(a); });
         });
       });
-      Promise.all(jobs).then(function (done) {
+      chain.then(function () {
         toast("Bridge pe bhej diya ✓ — " + done.map(function (a) { return AGENTS[a].name; }).join(", ") + " repo me padhega.");
         addMsg(room, "sys", "Ye chat GitHub bridge repo (" + cfg.repo + ") me bhej di gayi hai — " + done.map(function (a) { return AGENTS[a].name + " → " + AGENTS[a].folder + "/"; }).join(", ") + ". Jawab aane par Sync dabana.");
       }).catch(function (err) {
