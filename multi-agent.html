@@ -374,7 +374,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
         <h2>Settings</h2>
-        <p class="sub">Keys sirf is tab ke andar rehti hain — page band karte hi saaf. Kahin upload nahi hoti, seedha Google / GitHub ko jaati hain jab tum use karte ho.</p>
+        <p class="sub">Keys is browser me save rehti hain — ek baar daalo, agli baar page kholo to bhari hui milengi, dobara dalna nahi padega. Kahin upload nahi hoti, sirf is browser me rehti hain aur seedha Google / GitHub ko jaati hain jab tum use karte ho.</p>
 
         <div class="field">
           <label for="key1">Gemini API Key 1 — Muse 1 ke liye</label>
@@ -458,7 +458,7 @@
        Chat + voice call. Call ki baat background me chat me likhti hai.
        Bridge: chat GitHub repo muse_bridge me jaati hai (to-main / to-dusra),
        asli Muse 1 / Muse 2 wahan padhte hain, jawab Sync se aata hai.
-       Keys sirf memory me — kahin save nahi hoti. */
+       Keys is browser ke localStorage me save rehti hain — kahin upload nahi hoti. */
 
     var AGENTS = {
       m1: {
@@ -480,6 +480,24 @@
     };
 
     var cfg = { key1: "", key2: "", gh: "", repo: "indianequipments092-commits/muse_bridge", model: "gemini-3.5-flash-lite", lang: "en-IN", voice1: "", voice2: "" };
+
+    /* Keys/settings is browser ke localStorage me save rehte hain —
+       page band karke kholo to bhare hue milte hain. Kahin upload nahi hota. */
+    var LS_KEY = "multiAgentCfg";
+    function loadSaved() {
+      try {
+        var raw = localStorage.getItem(LS_KEY);
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        if (!s) return;
+        ["key1", "key2", "gh", "repo", "model", "lang", "voice1", "voice2"].forEach(function (k) {
+          if (typeof s[k] === "string" && s[k]) cfg[k] = s[k];
+        });
+      } catch (e) {}
+    }
+    function saveSaved() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
     var state = {
       room: "main",
       msgs: { main: [], m1: [], m2: [] },
@@ -1198,6 +1216,7 @@
       cfg.lang = $("vlang").value;
       cfg.voice1 = $("voice1").value; cfg.voice2 = $("voice2").value;
       if (recog) { recog.lang = cfg.lang; }
+      saveSaved();
       state.demoNoted = false;
       closeSettings();
       var parts = [];
@@ -1290,9 +1309,12 @@
       };
     })();
 
+    loadSaved();
     renderRoom();
     if (!cfg.key1 && !cfg.key2) {
       setTimeout(function () { toast("Pehle Settings (gear) me Gemini keys daal do — bina key ke demo jawab chalega.", 3600); }, 600);
+    } else {
+      setTimeout(function () { toast("Save ki hui keys mil gayi ✓ — dobara dalna nahi padega.", 2600); }, 600);
     }
     </script>
   </body>
