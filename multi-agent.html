@@ -426,17 +426,17 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             Saari Voices Load Karo
           </button>
-          <div class="hint" id="voiceListStatus">Button dabao — account ki saari voices list me aa jayengi, phir Muse 1 / Muse 2 ke liye choose kar lo. Voice ID type nahi karna padega. 🇮🇳 nishan wali voices Hindi sabse sahi bolti hain — woh list me sabse upar dikhengi.</div>
+          <div class="hint" id="voiceListStatus">Button dabao — account ki saari voices list me aa jayengi, phir Muse 1 / Muse 2 ke liye choose kar lo. Voice ID type nahi karna padega. 🇮🇳 <b>'Free Indian voice'</b> label wali voices (Hindi-verified + pre-made) list me sabse upar dikhengi — wahi free plan par chalti hain aur dono agents ki default hain.</div>
         </div>
         <div class="field">
           <label for="elvoice1">Muse 1 ki voice (character)</label>
           <div class="voicerow">
             <select id="elvoice1">
-              <option value="">🇮🇳 Hindi voice — voices load hote hi apne aap set ho jayegi</option>
+              <option value="">Auto — 🇮🇳 Free Indian voice (default)</option>
             </select>
             <button class="prevbtn" id="prevVoice1" type="button" aria-label="Muse 1 ki voice suno"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>
           </div>
-          <div class="hint">Default ab <b>Roger nahi</b> hai (woh angrez hai, Hindi angrezi accent me bolta hai). 'Saari Voices Load Karo' dabate hi 🇮🇳 Hindi wali voice dono agents ki default <b>apne aap</b> ban jayegi — khud choose nahi karna padega.</div>
+          <div class="hint">Default: account ki 🇮🇳 <b>Free Indian voice</b> — Hindi-verified pre-made voice, jo free plan par chalti hai aur Hindi sahi bolti hai. 'Saari Voices Load Karo' dabate hi woh apne aap set ho jayegi. Library wali Indian voices (Raju, Mahi, Kishan) free plan par 402 deti hain, isliye woh default nahi hain.</div>
         </div>
         <div class="field">
           <label for="elvoice2">Muse 2 ki voice (character)</label>
@@ -446,7 +446,7 @@
             </select>
             <button class="prevbtn" id="prevVoice2" type="button" aria-label="Muse 2 ki voice suno"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>
           </div>
-          <div class="hint">Alag pehchan chahiye to alag voice choose karo. Free plan par sirf Pre-made aur apni khud ki voices chalti hain — Library wali shared voice par 402 aata hai.</div>
+          <div class="hint">Default: Muse 1 wali hi 🇮🇳 Free Indian voice. Alag pehchan chahiye to list se dusri pre-made voice choose karo. Free plan par sirf Pre-made aur apni khud ki voices chalti hain — Library wali shared voice (Raju, Mahi, Kishan jaisi) par 402 aata hai.</div>
         </div>
         <div class="field">
           <label>Call ki awaaz — test</label>
@@ -499,6 +499,14 @@
       m2:   { title: "Muse 2 — Private", sub: "Sirf Muse 2 (Gemini 2)", agents: ["m2"], callKind: "Call — Muse 2" }
     };
 
+    /* Free-plan Indian voice: Raju / Mahi / Kishan jaisi LIBRARY voices free
+       plan par API se 402 deti hain — isliye default woh 🇮🇳 Hindi-verified
+       PRE-MADE voice hai jo account ki list load hote hi apne aap set hoti
+       hai (cfg.hindiVoice me save rehti hai). */
+    var RAJU_ID = "zT03pEAEi0VHKciJODfn"; // Library voice — free plan par NAHI chalegi
+    var MAHI_ID = "OwA6IqdLakQOd19pSLOn"; // Library voice — free plan par NAHI chalegi
+    var ROGER_ID = "CwhRBWXzGAHq8TQ4Fs17"; // Pre-made — aakhri fallback
+
     var cfg = { key1: "", key2: "", gh: "", repo: "indianequipments092-commits/muse_bridge", model: "gemini-3.5-flash-lite", lang: "en-IN", voice1: "", voice2: "", elKey: "", elvoice1: "", elvoice2: "", hindiVoice: "" };
 
     /* Keys/settings is browser ke localStorage me save rehte hain —
@@ -513,14 +521,16 @@
         ["key1", "key2", "gh", "repo", "model", "lang", "voice1", "voice2", "elKey", "elvoice1", "elvoice2", "hindiVoice"].forEach(function (k) {
           if (typeof s[k] === "string" && s[k]) cfg[k] = s[k];
         });
-        // Paid / Library voices free plan par API se nahi chalti (402) —
-        // purani saved choice ko free-plan wali voice se badal do
-        if (cfg.elvoice1 === "C8wZRioDZqA6fkwDW6Df") cfg.elvoice1 = cfg.hindiVoice || "CwhRBWXzGAHq8TQ4Fs17"; // Kishan (library) -> Hindi voice / Roger
-        if (cfg.elvoice2 === "Mq7TZ9YGS3JSRUgqdpeh") cfg.elvoice2 = ""; // Nobita (library) -> Muse 1 wali hi
-        // Roger angrez hai — Hindi angrezi accent me bolta hai. Purani saved
-        // Roger wali choice apne aap 🇮🇳 Hindi wali voice se badal do.
-        if (cfg.hindiVoice && cfg.elvoice1 === "CwhRBWXzGAHq8TQ4Fs17") cfg.elvoice1 = cfg.hindiVoice;
-        if (cfg.hindiVoice && cfg.elvoice2 === "CwhRBWXzGAHq8TQ4Fs17") cfg.elvoice2 = cfg.hindiVoice;
+        // Purani AUTO-default choices ko "Auto — 🇮🇳 Free Indian voice" par
+        // wapas le aao: Kishan / Nobita / Raju / Mahi (Library voices — free
+        // plan par API se 402 deti hain) aur Roger (angrez accent). Ye sab
+        // app ne khud lagayi thi, Harry ki apni pasand nahi. "" matlab Auto —
+        // awaaz cfg.hindiVoice (Hindi-verified pre-made) se aayegi.
+        // Harry ne picker se jo ALAG voice khud chuni ho, woh nahi badalti.
+        var oldAuto = ["C8wZRioDZqA6fkwDW6Df", "Mq7TZ9YGS3JSRUgqdpeh", RAJU_ID, MAHI_ID, ROGER_ID];
+        if (cfg.hindiVoice && oldAuto.indexOf(cfg.hindiVoice) < 0) oldAuto.push(cfg.hindiVoice);
+        if (cfg.elvoice1 && oldAuto.indexOf(cfg.elvoice1) >= 0) cfg.elvoice1 = "";
+        if (cfg.elvoice2 && oldAuto.indexOf(cfg.elvoice2) >= 0) cfg.elvoice2 = "";
       } catch (e) {}
     }
     function saveSaved() {
@@ -717,7 +727,7 @@
       // Awaaz / voice wala sawal — seedha jawab, steps ke saath
       if (/(awaaz|awaz|voice|sunai|sunayi|speaker|आवाज|आवाज़|सुनाई)/.test(t)) {
         return m1
-          ? "Awaaz ElevenLabs se aati hai bro — Settings me key daali ho to natural awaaz me bolta hun. Default voice ab 🇮🇳 Hindi wali hai — voices load hote hi woh dono ki default apne aap ban jati hai, Roger (angrezi accent) default nahi raha. Awaaz na aaye to Settings me 'Awaaz Test Karo' dabake dekho — asli error wahi dikh jayega."
+          ? "Awaaz ElevenLabs se aati hai bro — Settings me key daali ho to natural awaaz me bolta hun. Default voice account ki 🇮🇳 Free Indian voice hai — Hindi-verified pre-made voice, isliye free plan par chalti hai aur Hindi sahi bolti hai. Library wali Indian voices (Raju, Mahi, Kishan) free plan par 402 deti hain, isliye woh default nahi hain. Awaaz na aaye to Settings me 'Awaaz Test Karo' dabake dekho — asli error wahi dikh jayega."
           : "Bas ek line bro — mere liye alag voice chahiye to list se choose kar dena, aur kisi bhi jawab ke neeche 'Suno' button se awaaz dobara sun sakte ho.";
       }
       // Kya-kya kar sakte ho — asli list
@@ -939,21 +949,34 @@
     /* ---------------- ElevenLabs TTS (natural awaaz) ----------------
        Settings me ElevenLabs API key ho to awaaz ElevenLabs se aati hai —
        browser wali free robot-awaaz sirf fallback hai (key na ho ya API fail ho).
-       Muse 1 / Muse 2 ki default voice: 🇮🇳 Hindi wali voice — voices load
-       hote hi apne aap dono ki default ban jati hai (Roger angrez hai, isliye
-       woh default nahi hai). Settings me list se alag voice bhi chun sakte ho. */
+       Default voice: 🇮🇳 Free Indian voice — account ki Hindi-verified
+       PRE-MADE voice (cfg.hindiVoice), jo free plan par chalti hai. Library
+       wali Indian voices (Raju, Mahi, Kishan) free plan par 402 deti hain,
+       isliye woh default NAHI hain. Settings me list se alag voice bhi
+       chun sakte ho. */
     var elQueue = [], elPlaying = false, elAudio = null;
     var elVoiceMeta = {}; // voice_id -> { name, preview, category } — picker se bharta hai
+    function elKnownName(id) {
+      if (id === RAJU_ID) return "Raju";
+      if (id === MAHI_ID) return "Mahi";
+      if (id === ROGER_ID) return "Roger";
+      return "";
+    }
     function elVoiceId(agentId) {
-      var id = agentId === "m2" ? (cfg.elvoice2 || "").trim() : "";
-      if (!id) id = (cfg.elvoice1 || "").trim();
-      if (!id) id = (cfg.hindiVoice || "").trim(); // 🇮🇳 Hindi wali voice hi default hai
-      return id || "CwhRBWXzGAHq8TQ4Fs17";
+      if (agentId === "m2") {
+        var id2 = (cfg.elvoice2 || "").trim();
+        if (id2) return id2;
+      }
+      var id1 = (cfg.elvoice1 || "").trim();
+      if (id1) return id1;
+      if ((cfg.hindiVoice || "").trim()) return cfg.hindiVoice.trim(); // 🇮🇳 Free Indian voice
+      return ROGER_ID;
     }
     function elVoiceName(agentId) {
       var id = elVoiceId(agentId);
       var m = elVoiceMeta[id];
-      return m && m.name ? m.name : id;
+      if (m && m.name) return m.name;
+      return elKnownName(id) || id;
     }
 
     /* ---- ElevenLabs ka ASLI error: status + code + message body se padho,
@@ -1011,6 +1034,16 @@
       s = (s + " " + ((v && v.name) || "")).toLowerCase();
       return /hindi|india|bharat/.test(s) || String(lab.language || "").toLowerCase() === "hi";
     }
+    function isFreeIndian(v) {
+      // Free Indian voice = Hindi-verified + PRE-MADE. Sirf yahi Indian
+      // voices free plan par API se chalti hain; Library wali 402 deti hain.
+      return isHindiVoice(v) && !!v && v.category === "premade";
+    }
+    function freeRank(v) {
+      // Picker ki list ka order: Free Indian sabse upar, phir dusri Hindi
+      // voices, phir baaki pre-made, phir sab
+      return (isFreeIndian(v) ? 4 : 0) + (isHindiVoice(v) ? 2 : 0) + (v && v.category === "premade" ? 1 : 0);
+    }
     function elCatLabel(cat) {
       if (cat === "premade") return "Pre-made · free plan par chalegi";
       if (cat === "cloned") return "Tumhari clone · free plan par chalegi";
@@ -1025,18 +1058,26 @@
         var o0 = document.createElement("option");
         o0.value = ""; o0.textContent = "Muse 1 wali hi voice";
         sel.appendChild(o0);
+      } else {
+        var oA = document.createElement("option");
+        oA.value = ""; oA.textContent = "Auto — 🇮🇳 Free Indian voice (default)";
+        sel.appendChild(oA);
       }
       voices.forEach(function (v) {
         var o = document.createElement("option");
         o.value = v.voice_id;
-        o.textContent = (v.name || v.voice_id) + (isHindiVoice(v) ? " · 🇮🇳 Hindi sahi bolegi" : "") + " — " + elCatLabel(v.category);
+        var tag = "";
+        if (isFreeIndian(v)) tag = " · 🇮🇳 Free Indian voice";
+        else if (isHindiVoice(v)) tag = " · 🇮🇳 Hindi (Library — free plan par 402)";
+        o.textContent = (v.name || v.voice_id) + tag + " — " + elCatLabel(v.category);
         sel.appendChild(o);
       });
       // Pehle se saved voice list me na ho to uska option alag se jodo — saved choice na khoye
       if (currentId && !elVoiceMeta[currentId]) {
         var os = document.createElement("option");
         os.value = currentId;
-        os.textContent = currentId === "CwhRBWXzGAHq8TQ4Fs17" ? "Roger — free plan wali voice (saved)" : "Saved voice — " + currentId;
+        var kn = elKnownName(currentId);
+        os.textContent = kn ? kn + " — 🇮🇳 Indian voice (saved)" : "Saved voice — " + currentId;
         sel.appendChild(os);
       }
       sel.value = currentId || "";
@@ -1059,27 +1100,30 @@
           var voices = (data && data.voices) || [];
           elVoiceMeta = {};
           voices.forEach(function (v) { elVoiceMeta[v.voice_id] = { name: v.name, preview: v.preview_url, category: v.category, labels: v.labels || {} }; });
-          // Hindi sahi bolne wali voices sabse upar — taaki choose karna aasan ho
-          voices.sort(function (a, b) { return (isHindiVoice(b) ? 1 : 0) - (isHindiVoice(a) ? 1 : 0); });
-          // 🇮🇳 Hindi wali voice milte hi DONO agents ki default apne aap wahi
-          // ban jati hai — Harry ko khud choose nahi karna padta, aur purani
-          // saved Roger wali choice bhi yahin badal jati hai.
-          var hindiV = null;
-          for (var hi = 0; hi < voices.length; hi++) { if (isHindiVoice(voices[hi])) { hindiV = voices[hi]; break; } }
-          if (hindiV) {
-            cfg.hindiVoice = hindiV.voice_id;
-            cfg.elvoice1 = hindiV.voice_id;
-            cfg.elvoice2 = hindiV.voice_id;
-            saveSaved();
+          // 🇮🇳 Free Indian voices (Hindi-verified + pre-made) sabse upar
+          voices.sort(function (a, b) { return freeRank(b) - freeRank(a); });
+          // 🇮🇳 Free Indian voice = Hindi-verified + PRE-MADE — wahi dono
+          // agents ki default hai. Library wali Indian voices (Raju, Mahi,
+          // Kishan) free plan par API se 402 deti hain, isliye default nahi.
+          var freeIndian = null;
+          for (var fi = 0; fi < voices.length; fi++) { if (isFreeIndian(voices[fi])) { freeIndian = voices[fi]; break; } }
+          cfg.hindiVoice = freeIndian ? freeIndian.voice_id : "";
+          if (freeIndian) {
+            if (!cfg.elvoice1) cfg.elvoice1 = freeIndian.voice_id;
+            if (!cfg.elvoice2) cfg.elvoice2 = freeIndian.voice_id;
           }
-          fillElSelect($("elvoice1"), voices, cfg.elvoice1 || ($("elvoice1").value || "CwhRBWXzGAHq8TQ4Fs17"), false);
+          saveSaved();
+          fillElSelect($("elvoice1"), voices, cfg.elvoice1, false);
           fillElSelect($("elvoice2"), voices, cfg.elvoice2, true);
-          if (hindiV) { $("elvoice1").value = hindiV.voice_id; $("elvoice2").value = hindiV.voice_id; }
-          var hindiCount = voices.filter(isHindiVoice).length;
-          st.textContent = voices.length + " voices mil gayi ✓" + (hindiV
-            ? " — 🇮🇳 '" + (hindiV.name || "Hindi voice") + "' dono agents ki default voice apne aap ban gayi hai, Hindi ekdum sahi sunegi. Alag voice chahiye to list se badal sakte ho."
-            : " — is account me koi 🇮🇳 Hindi-marked voice nahi mili, isliye pehle wali choice hi rahegi.") + (hindiCount > 1 ? " (" + hindiCount + " voices Hindi ke liye best hain, list me sabse upar hain.)" : "");
-          toast(hindiV ? "Voices load ✓ — 🇮🇳 Hindi voice dono ki default ban gayi" : voices.length + " voices load ho gayi ✓ — list se choose karo.");
+          $("elvoice1").value = cfg.elvoice1;
+          $("elvoice2").value = cfg.elvoice2;
+          if (freeIndian) {
+            st.textContent = voices.length + " voices mil gayi ✓ — 🇮🇳 '" + (freeIndian.name || "Free Indian voice") + "' (pre-made) dono agents ki default Free Indian voice ban gayi hai: free plan par chalegi aur Hindi sahi bolegi. List me ye 'Free Indian voice' label ke saath sabse upar hai — seedha wahi choose rehne do, ya alag pre-made voice chun sakte ho.";
+            toast("Voices load ✓ — 🇮🇳 Free Indian voice dono ki default ban gayi");
+          } else {
+            st.textContent = voices.length + " voices mil gayi — lekin is account me koi 🇮🇳 Hindi-verified PRE-MADE voice nahi mili. Saaf baat: free plan par sirf pre-made voices chalti hain — Library wali Indian voices (Raju, Mahi, Kishan jaisi) API se 402 dengi. List se koi pre-made voice choose kar lo; Library voices ke liye paid plan lagega.";
+            toast("Hindi-verified pre-made voice nahi mili — free plan par sirf pre-made voices chalti hain.", 5000);
+          }
         })
         .catch(function (err) {
           showElError(err);
@@ -1101,7 +1145,7 @@
       }
       // Preview sample nahi hai to chhota TTS test — asli error bhi yahi dikhega
       cfg.elKey = $("elkey").value.trim();
-      cfg.elvoice1 = $("elvoice1").value || cfg.hindiVoice || "CwhRBWXzGAHq8TQ4Fs17";
+      cfg.elvoice1 = $("elvoice1").value || cfg.hindiVoice || ROGER_ID;
       cfg.elvoice2 = $("elvoice2").value;
       if (!cfg.elKey) { toast("Preview ke liye pehle ElevenLabs API key daalo, phir 'Saari Voices Load Karo' dabao."); return; }
       elSpeak("Namaste, ye meri awaaz ka chhota sa test hai.", agentId);
@@ -1540,7 +1584,8 @@
       for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === id) return; }
       var o = document.createElement("option");
       o.value = id;
-      o.textContent = id === "CwhRBWXzGAHq8TQ4Fs17" ? "Roger — free plan wali voice (saved)" : "Saved voice — " + id;
+      var kn = elKnownName(id);
+      o.textContent = kn ? kn + " — 🇮🇳 Indian voice (saved)" : "Saved voice — " + id;
       sel.appendChild(o);
     }
     function openSettings() {
@@ -1558,7 +1603,7 @@
       cfg.key1 = $("key1").value.trim(); cfg.key2 = $("key2").value.trim();
       cfg.gh = $("ghtoken").value.trim();
       cfg.elKey = $("elkey").value.trim();
-      cfg.elvoice1 = $("elvoice1").value.trim() || cfg.hindiVoice || "";
+      cfg.elvoice1 = $("elvoice1").value.trim();
       cfg.elvoice2 = $("elvoice2").value.trim();
       saveSaved();
       state.demoNoted = false;
@@ -1625,7 +1670,7 @@
       var st = $("voiceStatus");
       // Test ke liye abhi bhare hue values hi use karo — Save dabana zaroori nahi
       cfg.elKey = $("elkey").value.trim();
-      cfg.elvoice1 = $("elvoice1").value.trim() || cfg.hindiVoice || "";
+      cfg.elvoice1 = $("elvoice1").value.trim();
       cfg.elvoice2 = $("elvoice2").value.trim();
       if (cfg.elKey) {
         st.textContent = "ElevenLabs se awaaz ban rahi hai — pehle Muse 1 (" + elVoiceName("m1") + "), phir Muse 2 (" + elVoiceName("m2") + ") bolega. Internet se awaaz aati hai, ek-do second lag sakte hain… Awaaz na aaye to ElevenLabs ka asli error neeche laal box me dikhega.";
