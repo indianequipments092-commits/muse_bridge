@@ -405,12 +405,22 @@
           <div class="hint">Mic se bolne par text kis script me aaye. Note: Firefox me voice typing nahi chalti aur awaaz bhi kabhi-kabhi nahi aati — Chrome me kholo to dono chalenge.</div>
         </div>
         <div class="field">
+          <label for="voice1">Muse 1 ki awaaz</label>
+          <select id="voice1"><option value="">Auto — sabse natural awaaz (recommended)</option></select>
+          <div class="hint">Auto par phone ki sabse natural Hindi voice (jaise Google Hindi) apne aap lagti hai. Khud chunna ho to list se sun-pasand wali voice select kar lo.</div>
+        </div>
+        <div class="field">
+          <label for="voice2">Muse 2 ki awaaz</label>
+          <select id="voice2"><option value="">Auto — sabse natural awaaz (recommended)</option></select>
+          <div class="hint">Muse 2 ke liye alag awaaz rakho taaki call par pata chale kaun bol raha hai — awaaz dono ki natural hi rahegi, koi robot wali pitch nahi.</div>
+        </div>
+        <div class="field">
           <label>Call ki awaaz — test</label>
           <button class="testbtn" id="voiceTest" type="button">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>
-            Awaaz Test Karo
+            Awaaz Test Karo — dono ki awaaz suno
           </button>
-          <div class="hint" id="voiceStatus">Call par agent ki awaaz yahi engine bolta hai. Test dabao — agar test awaaz sunai de, to call par bhi aayegi. Na sunai de to phone ki volume badhao, ya is page ko Chrome me kholo.</div>
+          <div class="hint" id="voiceStatus">Test dabao — pehle Muse 1, phir Muse 2 apni awaaz me bolega. Jo awaaz pasand aaye woh upar wali list se chun ke Save kar do. Na sunai de to phone ki volume badhao, ya is page ko Chrome me kholo.</div>
         </div>
         <div class="field">
           <label for="ghtoken">GitHub Token — Bridge ke liye</label>
@@ -453,12 +463,12 @@
     var AGENTS = {
       m1: {
         id: "m1", short: "M1", name: "Muse 1", aka: "Gemini 1",
-        folder: "to-main", pitch: 1.05, rate: 1.0,
+        folder: "to-main", pitch: 1.0, rate: 1.0,
         sys: "Tum Muse 1 ho — Harry ke main Muse. Dusra agent Muse 2 hai (Gemini 2). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah jawab do. SABSE ZAROORI NIYAM: Harry jo bhi poochhe, uska SEEDHA aur POORA jawab do — usi message me. Sawal ko 'noted', 'note kar li', 'samajh gaya bro' bol ke KABHI mat taalo; sirf acknowledgement wala jawab Harry ko sabse zyada irritate karta hai. Har jawab me asli content ho — jaankari, raay, wajah, ya step-by-step madad. Tum poori baat-cheet ka CONTEXT yaad rakhte ho: pichhli baaton ko jodo, unka hawala do, aur Harry ko ek hi baat dobara na bolni pade. Kuch samajh na aaye ya baat aadhi-adhoori lage to ANDAZA mat lagao — ek saaf sawal poochh ke pehle pakka kar lo. Mushkil baat ko aasan shabdon me SAMJHA ke batao, sirf nishkarsh (conclusion) phenk ke mat chalo. PROACTIVE raho: jo agli dikkat aa sakti hai ya jo baat Harry bhool sakta hai, woh pehle se bata do — sirf poochhi hui baat ka jawab deke mat ruko. Hinglish Harry ki bhasha hai — usi me samjho, usi me jawab do, beech me pure English paragraph mat chalao. Chhota sawal = chhota saaf jawab (2-4 line); detail manga jaye to poora detail do. COMMAND MODE ka matlab sirf itna hai: koi KAAM execute karna (video/file banana) tabhi final mano jab message par [FINAL COMMAND] likha ho. Sawal-jawab, raay, discussion aur jaankari ke liye command mode ki KOI zaroorat nahi — woh hamesha, bina command ke bhi, poora jawab do. Agar Harry poochhe 'tum kya-kya kar sakte ho', to sach me batao: baat-cheet aur planning, har sawal ka jawab, ideas/scripts/story par kaam, aur Command mode + Bridge ke through asli Muse 1 tak hukum pahunchana jahan video/file/code asal me banta hai. [FINAL COMMAND] mile to saaf confirm karo ki hukum mil gaya aur tum use bridge ke through asli Muse 1 tak pahuncha doge. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge se hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to sawal taalna mat — seedha ye steps batao: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
       },
       m2: {
         id: "m2", short: "M2", name: "Muse 2", aka: "Gemini 2",
-        folder: "to-dusra", pitch: 0.82, rate: 0.97,
+        folder: "to-dusra", pitch: 0.94, rate: 0.98,
         sys: "Tum Muse 2 ho — Harry ke dusre Muse (Dimaag Hila De wale). Pehla agent Muse 1 hai (Gemini 1). Harry tum dono se ek shared chat me baat karta hai. Hamesha Hinglish (Hindi, Roman script) me, dost ki tarah jawab do. SABSE ZAROORI NIYAM: Harry jo bhi poochhe, uska SEEDHA aur POORA jawab do — usi message me. Sawal ko 'noted', 'note kar li', 'samajh gaya' bol ke KABHI mat taalo; sirf acknowledgement wala jawab Harry ko sabse zyada irritate karta hai. Muse 1 ki baat dohrao mat — apna jawab do, apni alag jaankari ya raay ke saath; par sawal ka jawab tumhe bhi dena hai, sirf 'Muse 1 ne bata diya' keh ke rukna nahi. Tum bhi poori baat-cheet ka CONTEXT yaad rakhte ho — pichhli baaton ko jodo, hawala do, Harry ko dobara na bolna pade. Kuch samajh na aaye to andaza mat lagao — saaf sawal poochh ke pakka karo. Mushkil baat aasan shabdon me samjha ke batao. PROACTIVE raho — agli dikkat ya bhooli hui baat pehle se bata do. Hinglish me hi samjho aur jawab do. COMMAND MODE ka matlab sirf itna hai: koi KAAM execute karna (video/file banana) tabhi final mano jab message par [FINAL COMMAND] likha ho. Sawal-jawab, raay, discussion aur jaankari ke liye command mode ki KOI zaroorat nahi — woh hamesha, bina command ke bhi, poora jawab do. Agar Harry poochhe 'tum kya-kya kar sakte ho', to sach me batao: baat-cheet aur planning, har sawal ka jawab, horror story/ideas par kaam, aur Command mode + Bridge ke through asli Muse 2 tak hukum pahunchana jahan video/file asal me banta hai. [FINAL COMMAND] mile to confirm karo ki hukum mil gaya. Jhootha dawa mat karo ki tumne video/file bana di — asli kaam bridge ke through hota hai. Tum ek VOICE CALL wale app me baat kar rahe ho: Harry Call button dabata hai, tum call uthaate ho, aur tumhara jawab uske phone par AAWAZ me sunaya jata hai (text-to-speech se). Ye KABHI mat bolo ki 'yeh sirf text chat hai' ya 'yahan awaaz ka feature nahi hai' — awaaz ka feature hai, aur call ke dauraan tum call par hi ho. Agar Harry bole ki tumhari awaaz nahi aa rahi, to sawal taalna mat — seedha ye steps batao: (1) call screen par 'Awaaz' (speaker) wala button on rakhe, (2) phone ki volume badhaye, (3) Settings me 'Awaaz Test Karo' button dabake test kare, (4) Firefox me awaaz kabhi-kabhi nahi chalti — wahi page Chrome me khole to awaaz aati hai."
       }
     };
@@ -469,7 +479,7 @@
       m2:   { title: "Muse 2 — Private", sub: "Sirf Muse 2 (Gemini 2)", agents: ["m2"], callKind: "Call — Muse 2" }
     };
 
-    var cfg = { key1: "", key2: "", gh: "", repo: "indianequipments092-commits/muse_bridge", model: "gemini-3.5-flash-lite", lang: "en-IN" };
+    var cfg = { key1: "", key2: "", gh: "", repo: "indianequipments092-commits/muse_bridge", model: "gemini-3.5-flash-lite", lang: "en-IN", voice1: "", voice2: "" };
     var state = {
       room: "main",
       msgs: { main: [], m1: [], m2: [] },
@@ -807,6 +817,61 @@
         setTimeout(finish, 800);
       });
     }
+    /* Voice chayan: phone ki voices ko "natural-ness" se rank karo —
+       Google Hindi / natural / neural voices sabse upar, taaki default
+       awaaz robot wali na lage. Dono agents ko alag par natural awaaz. */
+    function voiceScore(v) {
+      var name = (v.name || "").toLowerCase();
+      var lang = (v.lang || "").toLowerCase().replace("_", "-");
+      var s = 0;
+      if (lang.indexOf("hi") === 0) s += 100;
+      if (lang === "hi-in") s += 20;
+      if (lang.indexOf("en-in") === 0) s += 40;
+      else if (lang.indexOf("en") === 0) s += 15;
+      if (name.indexOf("google") >= 0) s += 60;
+      if (name.indexOf("natural") >= 0) s += 50;
+      if (name.indexOf("neural") >= 0) s += 50;
+      if (name.indexOf("premium") >= 0 || name.indexOf("enhanced") >= 0) s += 30;
+      if (name.indexOf("microsoft") >= 0) s += 10;
+      if (v.default) s += 5;
+      return s;
+    }
+    function sortedVoices(voices) {
+      return (voices || []).slice().sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
+    }
+    function findVoice(voices, uri) {
+      for (var i = 0; i < voices.length; i++) { if (voices[i].voiceURI === uri) return voices[i]; }
+      return null;
+    }
+    function pickVoice(agentId, voices) {
+      if (!voices || !voices.length) return null;
+      var chosen = agentId === "m2" ? cfg.voice2 : cfg.voice1;
+      if (chosen) { var cv = findVoice(voices, chosen); if (cv) return cv; }
+      var sorted = sortedVoices(voices);
+      if (agentId === "m2" && sorted.length > 1) {
+        // Dusri sabse achhi ALAG awaaz — pehchan ke liye alag, par natural
+        for (var i = 1; i < sorted.length; i++) {
+          if (sorted[i].voiceURI !== sorted[0].voiceURI && voiceScore(sorted[i]) >= 40) return sorted[i];
+        }
+      }
+      return sorted[0];
+    }
+    function fillVoiceSelects() {
+      ttsVoices().then(function (voices) {
+        [["voice1", cfg.voice1], ["voice2", cfg.voice2]].forEach(function (pair) {
+          var sel = $(pair[0]); if (!sel) return;
+          sel.innerHTML = '<option value="">Auto — sabse natural awaaz (recommended)</option>';
+          sortedVoices(voices).forEach(function (v) {
+            var o = document.createElement("option");
+            o.value = v.voiceURI;
+            o.textContent = v.name + " (" + v.lang + ")";
+            sel.appendChild(o);
+          });
+          sel.value = pair[1] || "";
+          if (sel.value !== (pair[1] || "")) sel.value = "";
+        });
+      });
+    }
     function ttsWarn() {
       if (ttsWarned) return; ttsWarned = true;
       if (state.call) callTranscriptNote("Is browser me awaaz (bolne) wala feature nahi mil raha — jawab sirf text me aayega. Awaaz ke liye is page ko Chrome me kholo.");
@@ -838,10 +903,7 @@
         var isHindi = /[ऀ-ॿ]/.test(text);
         var lang = isHindi ? "hi-IN" : cfg.lang;
         var ag = AGENTS[agentId] || AGENTS.m1;
-        var want = lang.split("-")[0];
-        var v = null, i;
-        for (i = 0; i < voices.length; i++) { if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(want) === 0) { v = voices[i]; break; } }
-        if (!v && isHindi) { for (i = 0; i < voices.length; i++) { if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("en") === 0) { v = voices[i]; break; } } }
+        var v = pickVoice(agentId, voices);
         if (state.call && recogWant && recog) {
           ttsHold = true; recogWant = false;
           try { recog.stop(); } catch (e) {}
@@ -867,7 +929,7 @@
         };
         chunks.forEach(function (c) {
           var u = new SpeechSynthesisUtterance(c);
-          u.lang = lang; u.pitch = ag.pitch; u.rate = ag.rate;
+          u.lang = (v && v.lang) ? v.lang : lang; u.pitch = ag.pitch; u.rate = ag.rate;
           if (v) u.voice = v;
           u.onend = release; u.onerror = release;
           ss.speak(u);
@@ -1126,6 +1188,7 @@
       $("ghtoken").value = cfg.gh; $("repo").value = cfg.repo;
       $("model").value = cfg.model; $("vlang").value = cfg.lang;
       $("sheetWrap").classList.add("open");
+      fillVoiceSelects();
     }
     function closeSettings() { $("sheetWrap").classList.remove("open"); }
     function saveSettings() {
@@ -1133,6 +1196,7 @@
       cfg.gh = $("ghtoken").value.trim(); cfg.repo = $("repo").value.trim() || cfg.repo;
       cfg.model = $("model").value.trim() || "gemini-3.5-flash-lite";
       cfg.lang = $("vlang").value;
+      cfg.voice1 = $("voice1").value; cfg.voice2 = $("voice2").value;
       if (recog) { recog.lang = cfg.lang; }
       state.demoNoted = false;
       closeSettings();
@@ -1197,11 +1261,16 @@
         return;
       }
       primeTTS();
+      cfg.voice1 = $("voice1").value; cfg.voice2 = $("voice2").value;
       ttsVoices().then(function (voices) {
+        var v1 = pickVoice("m1", voices), v2 = pickVoice("m2", voices);
         st.textContent = voices.length
-          ? "Awaaz engine ready hai — " + voices.length + " voice mili. Test bol raha hun, suno…"
+          ? "Awaaz engine ready hai — " + voices.length + " voice mili. Muse 1: " + (v1 ? v1.name : "default") + " · Muse 2: " + (v2 ? v2.name : "default") + ". Ab dono ek-ek karke bolenge, suno…"
           : "Voice list khali mili — phir bhi bol ke dekhta hun. Na sunai de to is page ko Chrome me kholo.";
-        speakNow("Namaste Harry, ye awaaz ka test hai. Agar ye sunai diya, to call par bhi meri awaaz aayegi.", "m1", voices);
+        speakNow("Namaste Harry, main Muse 1 hun. Ye meri natural awaaz ka test hai — agar ye theek lagi, to call par bhi yahi awaaz aayegi.", "m1", voices);
+        setTimeout(function () {
+          speakNow("Aur main Muse 2 hun. Meri awaaz thodi alag hai taaki tum pehchan sako, par natural yahi rahegi.", "m2", voices);
+        }, 9500);
       });
     });
     document.querySelectorAll(".eye").forEach(function (b) {
